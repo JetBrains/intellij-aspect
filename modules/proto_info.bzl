@@ -25,7 +25,7 @@ def _implementation(target, ctx, attr):
     for it in _PROTO_MODULES:
         contributor = intellij_module.lookup_self(attr, it)
         if contributor:
-            return intellij_module.result(contributor.value)
+            return intellij_module.result(contributor.value, internal_value = {"is_proto": True})
 
     return None
 
