@@ -46,6 +46,12 @@ RUNTIME_DEPS = [
 # against them; e.g., a binary is only executed, but not interfaced with from java).
 PROVIDERLESS_JAVA_RULES = ["java_binary", "java_test", "java_plugin"]
 
+def _is_leaf_proto(ctx, attr):
+    proto_info = intellij_module.lookup_self(attr, intellij_provider.ProtoInfo)
+    if not proto_info:
+        return False
+    return (not getattr(ctx.rule.attr, "deps", []))
+
 def _get_javacopts_from_context(ctx):
     javacopts_raw = getattr(ctx.rule.attr, "javacopts", [])
     if javacopts_raw == None:  # "javacopts" might exist in ctx.rule.attr as None
@@ -79,7 +85,7 @@ def _source_jars(output):
         return [output.source_jar]
     return []
 
-def _get_jvm_outputs(target):
+def _get_jvm_outputs(target, is_leaf_proto):
     return [
         intellij_common.struct(
             binary_jars = [artifact_location.from_file(output.class_jar)] if output.class_jar else [],
@@ -87,7 +93,13 @@ def _get_jvm_outputs(target):
             source_jars = artifact_location.from_files(_source_jars(output)),
         )
         for output in target[JavaInfo].java_outputs
-    ]
+    ] + (
+        [intellij_common.struct(
+            binary_jars = [artifact_location.from_file(f) for f in target[JavaInfo].transitive_runtime_jars.to_list()],
+            interface_jars = [artifact_location.from_file(f) for f in target[JavaInfo].transitive_compile_time_jars.to_list()],
+            source_jars = [artifact_location.from_file(f) for f in target[JavaInfo].transitive_source_jars.to_list()],
+        )] if is_leaf_proto else []
+    )
 
 def _has_api_generating_plugins(target):
     if JavaPluginInfo in target:
@@ -104,7 +116,7 @@ def _get_generated_jars(target):
         if (output != None) and (output.generated_class_jar != None)
     ]
 
-def _get_outputs(target, ctx, jdeps):
+def _get_outputs(target, ctx, jdeps, is_leaf_proto):
     generated_outputs = [
         output
         for output in target[JavaInfo].java_outputs
@@ -128,6 +140,16 @@ def _get_outputs(target, ctx, jdeps):
                 resolve_transitives += [out.source_jars]
             else:
                 resolve_files += out.source_jars
+
+    # For leaf proto libraries, we also have to collect the transitive dependencies as if they were
+    # our own; by the way the java_proto_aspect is implemented, there is no other target in the dependencies.
+    if is_leaf_proto:
+        resolve_transitives += [
+            target[JavaInfo].transitive_runtime_jars,
+            target[JavaInfo].transitive_compile_time_jars,
+            target[JavaInfo].transitive_source_jars,
+        ]
+
     return intellij_output_groups.from_files(resolve_files + jdeps, build_transitive = resolve_transitives)
 
 def _get_jdeps(target, ctx):
@@ -171,9 +193,10 @@ def _implementation(target, ctx, attr):
 
         return None
 
+    is_leaf_proto = _is_leaf_proto(ctx, attr)
     jdeps = _get_jdeps(target, ctx)
     return intellij_module.result(
-        outputs = _get_outputs(target, ctx, jdeps),
+        outputs = _get_outputs(target, ctx, jdeps, is_leaf_proto),
         value = intellij_common.struct(
             full_compile_jars = artifact_location.from_depset(target[JavaInfo].full_compile_jars),
             has_api_generating_plugins = _has_api_generating_plugins(target),
@@ -186,7 +209,7 @@ def _implementation(target, ctx, attr):
         },
         internal_value = intellij_common.struct(
             java_common = intellij_common.struct(
-                jars = _get_jvm_outputs(target),
+                jars = _get_jvm_outputs(target, is_leaf_proto),
                 generated_jars = _get_generated_jars(target),
                 jdeps = artifact_location.from_files(jdeps),
                 javac_opts = _get_javacopts(target, ctx),
