@@ -56,6 +56,16 @@ class SimpleTest {
         it.protoFile.relativePath.endsWith("lib_b.proto")
       }.map { it.importPath },
     ).isEqualTo(listOf("my_prefix/libB/lib_b.proto"))
+
+    // lib_b is a proto target, but not leaf; infrastructure should come from its dependencies
+    assertThat(
+      protoLib.javaCommon.jarsList.flatMap {
+        it.binaryJarsList
+      }.map { it.relativePath }.any { it.endsWith("java/core/libcore.jar") },
+    ).isFalse()
+    assertThat(protoLib.javaCommon.jarsList.flatMap { it.binaryJarsList }.size).isEqualTo(1)
+    assertThat(protoLib.javaCommon.jarsList.flatMap { it.interfaceJarsList }.size).isEqualTo(1)
+    assertThat(protoLib.javaCommon.jarsList.flatMap { it.sourceJarsList }.size).isEqualTo(1)
   }
 
   @Test
@@ -67,6 +77,16 @@ class SimpleTest {
         it.protoFile.relativePath.endsWith("lib_a.proto")
       }.map { it.importPath },
     ).isEqualTo(listOf("my_prefix/libA/lib_a.proto"))
+
+    // lib_a is the leaf proto target, hence it also has to bring the common libraries
+    assertThat(
+      protoLib.javaCommon.jarsList.flatMap {
+        it.binaryJarsList
+      }.map { it.relativePath }.any { it.endsWith("java/core/libcore.jar") },
+    ).isTrue()
+    assertThat(protoLib.javaCommon.jarsList.flatMap { it.binaryJarsList }.size).isAtLeast(2)
+    assertThat(protoLib.javaCommon.jarsList.flatMap { it.interfaceJarsList }.size).isAtLeast(2)
+    assertThat(protoLib.javaCommon.jarsList.flatMap { it.sourceJarsList }.size).isAtLeast(2)
   }
 
   @Test
@@ -77,6 +97,7 @@ class SimpleTest {
       assertThatOutputGroup(buildFiles).containsFile("consumerJava/main-src.jar")
       assertThatOutputGroup(buildFiles).containsFileMatching("libB/liblib_b*")
       assertThatOutputGroup(buildFiles).containsFileMatching("libA/liblib_a*")
+      assertThatOutputGroup(buildFiles).containsFile("java/core/libcore.jar")
     }
   }
 

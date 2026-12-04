@@ -55,6 +55,9 @@ _IntelliJPlatformInfo = _create_module_provider()
 
 # all providers in the order they should be executed, i.e. dependencies need to be listed before dependeants
 _ORDERED = [
+    _IntelliJProtobufInfo,
+    _IntelliJLegacyRulesProtoInfo,
+    _IntelliJProtoInfo,
     _IntelliJRunInfo,
     _IntelliJTestInfo,
     _IntelliJExtraRulesInfo,
@@ -72,9 +75,6 @@ _ORDERED = [
     _IntelliJGoDebugInfo,
     _IntelliJPyInfo,
     _IntelliJPythonInfo,
-    _IntelliJLegacyRulesProtoInfo,
-    _IntelliJProtobufInfo,
-    _IntelliJProtoInfo,
     _IntelliJPlatformInfo,
 ]
 
