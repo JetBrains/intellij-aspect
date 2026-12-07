@@ -8,9 +8,19 @@ wrapper(
     wrap_as = "custom_cc",
 )
 
+# stands for a C runtime that a hermetic toolchain builds from source
+genrule(
+    name = "runtime",
+    outs = ["libcustom_rt.a"],
+    cmd = "touch $@",
+)
+
 filegroup(
     name = "tools",
-    srcs = [":cc-wrapper"],
+    srcs = [
+        ":cc-wrapper",
+        ":runtime",
+    ],
 )
 
 cc_toolchain_config(

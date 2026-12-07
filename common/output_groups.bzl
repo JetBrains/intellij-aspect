@@ -39,8 +39,18 @@ def _from_files(files = None, *, build_transitive = None, include_sync = True):
         _BUILD: _build_depset(files, transitive = build_transitive),
     }
 
+# Static link inputs: code insight never reads them, but building them can be expensive
+# (e.g., a hermetic toolchain compiling its C runtime from source for each platform).
+_STATIC_LINK_EXTENSIONS = ["a", "lib", "o", "obj"]
+
 def _tools(group, files = None):
-    return _from_files(files) | {
+    """
+    Return the output groups of tool files: all of them go to the given tool group. Only the
+    files needed for code insight, i.e., all except static link inputs, also go to the build
+    and sync output groups.
+    """
+    insight_files = [f for f in files or [] if f.extension not in _STATIC_LINK_EXTENSIONS]
+    return _from_files(insight_files) | {
         group: _build_depset(files),
     }
 

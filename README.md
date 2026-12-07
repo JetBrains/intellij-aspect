@@ -103,7 +103,7 @@ Both aspects provide `IntelliJInfo`, so one build must only run one of them.
 
 ## Output groups
 
-The aspects define four output groups.
+The aspects define five output groups.
 
 - **`intellij-info`** -- The output group containing the text-proto
   files with the IDE-relevant information on the targets used,
@@ -118,6 +118,12 @@ The aspects define four output groups.
   macOS), `.dwp` files with fission, `.pdb` files with MSVC and
   `.dSYM` bundles. Requesting it under `--remote_download_toplevel`
   ensures that these files are available on disk.
+
+- **`intellij-cc-tools`** -- The output group with all files of the
+  C and C++ toolchains, for the IDE to request when it runs a
+  compiler. `intellij-build` also contains these files, except the
+  static link inputs (`.a`, `.lib`, `.o`, `.obj`), which code
+  insight does not read.
 
 - **`intellij-sync`** -- An output group with relevant files that
   are sources in the sense of bazel. This group is mainly for

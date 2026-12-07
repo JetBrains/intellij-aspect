@@ -64,6 +64,14 @@ class AppleSupportTest {
   }
 
   @Test
+  fun testCompilersInBuildOutputGroup() {
+    val info = target.cToolchainIdeInfo
+    val build = aspect.findOutputGroup(OutputGroups.BUILD)
+    assertThatOutputGroup(build).containsFile(info.cCompiler.substringAfterLast('/'))
+    assertThatOutputGroup(build).containsFile(info.cppCompiler.substringAfterLast('/'))
+  }
+
+  @Test
   fun testXcodeInfoIsResolved() {
     val env = readEnvFromFile(aspect.findGeneratedFile(target.cToolchainIdeInfo.xcodeInfo))!!
     assertThat(env.values.none { it.contains("__BAZEL_XCODE_") }).isTrue()

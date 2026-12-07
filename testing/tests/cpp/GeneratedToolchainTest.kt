@@ -51,4 +51,10 @@ class GeneratedToolchainTest {
     val ccToolsFiles = aspect.findOutputGroup(OutputGroups.CC_TOOLS)
     assertThatOutputGroup(ccToolsFiles).containsFile("custom_cc")
   }
+
+  @Test
+  fun testStaticRuntimeIsBuilt() {
+    val ccToolsFiles = aspect.findOutputGroup(OutputGroups.CC_TOOLS)
+    assertThatOutputGroup(ccToolsFiles).containsFile("libcustom_rt.a")
+  }
 }
