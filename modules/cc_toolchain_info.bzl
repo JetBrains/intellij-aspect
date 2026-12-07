@@ -25,6 +25,11 @@ load("//common:output_groups.bzl", "intellij_output_groups")
 load("//common:provider.bzl", "intellij_provider")
 load(":module.bzl", "intellij_module")
 
+# Static link inputs of a toolchain: code insight runs the compiler and reads headers, but it
+# never links. Building them can be expensive, e.g., a hermetic toolchain compiling its C runtime
+# from source for each target platform. So they go to the tool output group only.
+_STATIC_LINK_EXTENSIONS = ["a", "lib", "o", "obj"]
+
 # Defensive list of features that can appear in the C++ toolchain, but which we
 # definitely don't want to enable (when enabled, they'd contribute command line
 # flags that don't make sense in the context of intellij info).
@@ -154,7 +159,11 @@ def _implementation(target, ctx, attrs):
 
     return intellij_module.result(
         value = info,
-        outputs = intellij_output_groups.tools(intellij_output_groups.CC_TOOLS, outputs),
+        outputs = intellij_output_groups.tools(
+            intellij_output_groups.CC_TOOLS,
+            outputs,
+            insight_files = [f for f in outputs if f.extension not in _STATIC_LINK_EXTENSIONS],
+        ),
     )
 
 _aspect = intellij_module.aspect(
