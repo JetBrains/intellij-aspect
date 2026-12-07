@@ -37,7 +37,7 @@ maven.install(
         "com.google.errorprone:error_prone_annotations:2.53.0",
         "com.google.guava:guava:33.8.0-jre",
         "com.fasterxml.jackson.core:jackson-databind:2.23.0",
-        "org.jetbrains.kotlin:kotlin-metadata-jvm:2.4.21",
+        "org.jetbrains.kotlin:kotlin-metadata-jvm:2.5.0",
         "org.jetbrains.kotlinx:kotlinx-cli-jvm:0.3.6",
         "org.jetbrains.kotlinx:kotlinx-coroutines-core:1.11.0",
         "com.pinterest.ktlint:ktlint-cli:1.8.0",
