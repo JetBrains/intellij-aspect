@@ -1,0 +1,7 @@
+syntax = "proto3";
+
+package lib_c;
+
+message MyMessage {
+  string str = 1;
+}

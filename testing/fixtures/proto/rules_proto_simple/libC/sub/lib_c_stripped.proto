@@ -1,0 +1,7 @@
+syntax = "proto3";
+
+package lib_c_stripped;
+
+message MyMessage {
+  string str = 1;
+}

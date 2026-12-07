@@ -1,0 +1,13 @@
+load("@protobuf//bazel:proto_library.bzl", "proto_library")
+
+proto_library(
+    name = "lib_c",
+    srcs = ["lib_c.proto"],
+)
+
+proto_library(
+    name = "lib_c_stripped",
+    srcs = ["sub/lib_c_stripped.proto"],
+    import_prefix = "other_prefix",
+    strip_import_prefix = "sub",
+)

@@ -271,6 +271,8 @@ message ScalaTargetInfo {
 message ProtobufSourceMapping {
   string import_path = 1;
   ArtifactLocation proto_file = 2;
+  // `srcs` file of `proto_file`, set only when `proto_file` is a file under `_virtual_imports`.
+  ArtifactLocation source_file = 3;
 }
 
 message ProtobufTargetInfo {

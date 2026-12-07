@@ -13,8 +13,8 @@
 # limitations under the License.
 
 load("@rules_proto//proto:defs.bzl", "ProtoInfo", "proto_common")
-load("//common:artifact_location.bzl", "artifact_location")
 load("//common:common.bzl", "intellij_common")
+load("//common:proto_sources.bzl", "proto_sources")
 load("//common:provider.bzl", "intellij_provider")
 load("//common:third_party/proto_common.bzl", "fallback_get_import_path")
 load(":module.bzl", "intellij_module")
@@ -24,23 +24,13 @@ def _get_import_path(proto_file):
         return proto_common.get_import_path(proto_file)
     return fallback_get_import_path(proto_file)
 
-def _source_mappings(target):
-    mappings = []
-    for source in target[ProtoInfo].direct_sources:
-        proto = intellij_common.struct(
-            import_path = _get_import_path(source),
-            proto_file = artifact_location.from_file(source),
-        )
-        mappings.append(proto)
-    return mappings
-
 def _implementation(target, ctx, attr):
     if not ProtoInfo in target:
         return None
 
     return intellij_module.result(
         intellij_common.struct(
-            source_mappings = _source_mappings(target),
+            source_mappings = proto_sources.source_mappings(ctx, target[ProtoInfo], _get_import_path),
         ),
     )
 
