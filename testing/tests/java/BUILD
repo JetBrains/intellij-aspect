@@ -2,25 +2,19 @@ load("//intellij:testing.bzl", "intellij_aspect_test")
 load("//testing/rules:defs.bzl", "test_runner")
 
 test_runner(
-    fixture = "//testing/fixtures/java:simple",
+    fixtures = [
+        "//testing/fixtures/java:simple",
+        "//testing/fixtures/java:simple7",
+    ],
     test = "SimpleTest.kt",
 )
 
 test_runner(
-    fixture = "//testing/fixtures/java:simple7",
-    test = "SimpleTest.kt",
-    test_name = "SimpleTest7",
-)
-
-test_runner(
-    fixture = "//testing/fixtures/java:macro",
+    fixtures = [
+        "//testing/fixtures/java:macro",
+        "//testing/fixtures/java:macro7",
+    ],
     test = "MacroTest.kt",
-)
-
-test_runner(
-    fixture = "//testing/fixtures/java:macro7",
-    test = "MacroTest.kt",
-    test_name = "MacroTest7",
 )
 
 test_runner(
@@ -29,14 +23,11 @@ test_runner(
 )
 
 test_runner(
-    fixture = "//testing/fixtures/java:forwardedArtifacts",
+    fixtures = [
+        "//testing/fixtures/java:forwardedArtifacts",
+        "//testing/fixtures/java:forwardedArtifacts7",
+    ],
     test = "ForwardTest.kt",
-)
-
-test_runner(
-    fixture = "//testing/fixtures/java:forwardedArtifacts7",
-    test = "ForwardTest.kt",
-    test_name = "ForwardTest7",
 )
 
 test_runner(
