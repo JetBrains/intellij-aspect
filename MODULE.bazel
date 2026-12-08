@@ -54,8 +54,8 @@ use_repo(maven, "maven")
 bazel_registry = use_extension("//private:extension.bzl", "bazel_registry")
 bazel_registry.bazelisk(version = "1.25.0")
 bazel_registry.bcr(
-    commit = "209f43f7312239a78c34e277723f801d57d9c121",
-    sha256 = "532ba29bafff822e7b158cbd8c38dd0a2c9f3a3680591b8cc2ad68b75a6932ab",
+    commit = "01071cd7847b9110cdb77285bbfae8cbc68d5ae3",
+    sha256 = "62c52392027c3f499649555b3765bad0989aeb87501ce858b051eb5a898e8589",
 )
 bazel_registry.project(
     name = "intellij_android",
