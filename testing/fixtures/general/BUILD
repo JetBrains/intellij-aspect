@@ -15,6 +15,7 @@ _MODULES = [
 test_fixture(
     name = "simple",
     srcs = glob(["simple/**"]),
+    bazel = ">=8",
     modules = _MODULES,
     rule_sets = [
         "cc",
@@ -27,6 +28,7 @@ test_fixture(
 test_fixture(
     name = "genrule",
     srcs = glob(["genrule/**"]),
+    bazel = ">=8",
     modules = ["//testing/fixtures:rules_java_latest"],
     rule_sets = ["java"],
     targets = ["//:sample_output"],
@@ -44,6 +46,7 @@ test_fixture(
 test_fixture(
     name = "noidedeps",
     srcs = glob(["noidedeps/**"]),
+    bazel = ">=8",
     modules = ["//testing/fixtures:rules_java_latest"],
     outputs = "build",
     rule_sets = ["java"],
@@ -53,6 +56,7 @@ test_fixture(
 test_fixture(
     name = "noidedeps-drop",
     srcs = glob(["noidedeps/**"]),
+    bazel = ">=8",
     drop_no_ide = True,
     modules = ["//testing/fixtures:rules_java_latest"],
     outputs = "build",

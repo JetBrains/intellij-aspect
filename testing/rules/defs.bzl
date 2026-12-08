@@ -195,7 +195,7 @@ def _derive_test_class(test):
 
     return "com.intellij.aspect.%s.%s" % (relative_path, class_name)
 
-def test_runner(test, fixture, deps = None, env = None, test_name = None, **kwargs):
+def test_runner(test, fixture = None, fixtures = None, deps = None, env = None, test_name = None, **kwargs):
     """
     Creates a test runner. Runs the test for iterations of the fixture. The
     fixture can be loaded and iterated in the test using the AspectFixture rule:
@@ -204,6 +204,10 @@ def test_runner(test, fixture, deps = None, env = None, test_name = None, **kwar
     @JvmField
     val aspect = AspectFixture()
     """
+    all_fixtures = ([fixture] if fixture else []) + (fixtures or [])
+    if not all_fixtures:
+        fail("test_runner needs to specify at least one fixture through the attributes `fixture` and `fixtures`.")
+
     name = test_name or test.removesuffix(".kt")
 
     kt_jvm_library(
@@ -223,11 +227,11 @@ def test_runner(test, fixture, deps = None, env = None, test_name = None, **kwar
 
     java_test(
         name = name,
-        data = [fixture],
+        data = all_fixtures,
         runtime_deps = [name + "_lib"],
         test_class = _derive_test_class(test),
         env = (env or {}) | {
-            "ASPECT_FIXTURES": "$(rlocationpaths %s)" % (fixture),
+            "ASPECT_FIXTURES": " ".join(["$(rlocationpaths %s)" % (f,) for f in all_fixtures]),
         },
         **kwargs
     )
