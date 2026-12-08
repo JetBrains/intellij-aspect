@@ -436,7 +436,7 @@
     "//private:extension.bzl%bazel_registry": {
       "general": {
         "bzlTransitiveDigest": "2QGu2NncsL8WjOhFUuq2DycK0FwfH8DrgWDVbeKsdgM=",
-        "usagesDigest": "+i8bxV0rXUY8Ffa9Jf6yagnLRPbHDNzq4iz9U/+luNw=",
+        "usagesDigest": "dpFzXnwU+t5pcQXE5Ji8vTAdnHOKNLl/3ZpQST4v64M=",
         "recordedInputs": [],
         "generatedRepoSpecs": {
           "bazelisk": {
@@ -449,8 +449,8 @@
           "bcr_archive": {
             "repoRuleId": "@@//private/repos:bcr_archive.bzl%bcr_archive",
             "attributes": {
-              "commit": "01071cd7847b9110cdb77285bbfae8cbc68d5ae3",
-              "sha256": "62c52392027c3f499649555b3765bad0989aeb87501ce858b051eb5a898e8589"
+              "commit": "14aa103fffd5ebc03f5503ef6ece33e9725c5e53",
+              "sha256": "f936285ede7444b3657f8f90f7551f81e958aed7e4dd17479117e875758b6f9f"
             }
           },
           "bazel_env": {
