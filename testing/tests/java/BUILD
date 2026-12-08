@@ -7,8 +7,20 @@ test_runner(
 )
 
 test_runner(
+    fixture = "//testing/fixtures/java:simple7",
+    test = "SimpleTest.kt",
+    test_name = "SimpleTest7",
+)
+
+test_runner(
     fixture = "//testing/fixtures/java:macro",
     test = "MacroTest.kt",
+)
+
+test_runner(
+    fixture = "//testing/fixtures/java:macro7",
+    test = "MacroTest.kt",
+    test_name = "MacroTest7",
 )
 
 test_runner(
@@ -19,6 +31,12 @@ test_runner(
 test_runner(
     fixture = "//testing/fixtures/java:forwardedArtifacts",
     test = "ForwardTest.kt",
+)
+
+test_runner(
+    fixture = "//testing/fixtures/java:forwardedArtifacts7",
+    test = "ForwardTest.kt",
+    test_name = "ForwardTest7",
 )
 
 test_runner(

@@ -49,6 +49,7 @@ test_fixture(
 test_fixture(
     name = "resources",
     srcs = glob(["resources/**"]),
+    bazel = ">=8",
     modules = _MOUDLES_WITH_JAVA,
     rule_sets = [
         "kotlin",
