@@ -12,7 +12,7 @@ bazel_dep(name = "bazel_jar_jar", version = "0.1.15")
 # dependencies to rule sets used by the aspect
 bazel_dep(name = "rules_cc", version = "0.2.28")
 bazel_dep(name = "rules_foreign_cc", version = "0.17.0")
-bazel_dep(name = "rules_python", version = "2.5.1")
+bazel_dep(name = "rules_python", version = "2.5.2")
 bazel_dep(name = "rules_java", version = "9.9.0")
 bazel_dep(name = "rules_kotlin", version = "2.4.21")
 bazel_dep(name = "rules_go", version = "0.65.0")
@@ -54,8 +54,8 @@ use_repo(maven, "maven")
 bazel_registry = use_extension("//private:extension.bzl", "bazel_registry")
 bazel_registry.bazelisk(version = "1.25.0")
 bazel_registry.bcr(
-    commit = "209f43f7312239a78c34e277723f801d57d9c121",
-    sha256 = "532ba29bafff822e7b158cbd8c38dd0a2c9f3a3680591b8cc2ad68b75a6932ab",
+    commit = "01071cd7847b9110cdb77285bbfae8cbc68d5ae3",
+    sha256 = "62c52392027c3f499649555b3765bad0989aeb87501ce858b051eb5a898e8589",
 )
 bazel_registry.project(
     name = "intellij_android",
