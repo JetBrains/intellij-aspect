@@ -90,6 +90,34 @@ class SimpleTest {
   }
 
   @Test
+  fun testVirtualImportSourceFile() {
+    val mapping = aspect.findTarget("//libB:lib_b").protobufTargetInfo.sourceMappingsList.single()
+    assertThat(mapping.protoFile.relativePath).isEqualTo("libB/_virtual_imports/lib_b/my_prefix/libB/lib_b.proto")
+    assertThat(mapping.protoFile.isSource).isFalse()
+    assertThat(mapping.sourceFile.relativePath).isEqualTo("libB/lib_b.proto")
+    assertThat(mapping.sourceFile.isSource).isTrue()
+  }
+
+  @Test
+  fun testStrippedVirtualImportSourceFile() {
+    val mapping = aspect.findTarget("//libC:lib_c_stripped").protobufTargetInfo.sourceMappingsList.single()
+    assertThat(mapping.importPath).isEqualTo("other_prefix/lib_c_stripped.proto")
+    assertThat(mapping.protoFile.relativePath)
+      .isEqualTo("libC/_virtual_imports/lib_c_stripped/other_prefix/lib_c_stripped.proto")
+    assertThat(mapping.sourceFile.relativePath).isEqualTo("libC/sub/lib_c_stripped.proto")
+    assertThat(mapping.sourceFile.isSource).isTrue()
+  }
+
+  @Test
+  fun testNoVirtualImportHasNoSourceFile() {
+    val mapping = aspect.findTarget("//libC:lib_c").protobufTargetInfo.sourceMappingsList.single()
+    assertThat(mapping.importPath).isEqualTo("libC/lib_c.proto")
+    assertThat(mapping.protoFile.relativePath).isEqualTo("libC/lib_c.proto")
+    assertThat(mapping.protoFile.isSource).isTrue()
+    assertThat(mapping.hasSourceFile()).isFalse()
+  }
+
+  @Test
   fun testOutputGroups() {
     if (!isWindows()) {
       val buildFiles = aspect.findOutputGroup(OutputGroups.BUILD)
