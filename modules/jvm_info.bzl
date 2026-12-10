@@ -55,7 +55,7 @@ def _implementation(target, ctx, attr):
 
     return intellij_module.result(
         value = _get_jvm_info(ctx),
-        outputs = intellij_output_groups.from_files(_get_resources(ctx), include_sync = False),
+        outputs = intellij_output_groups.from_files(_get_resources(ctx)),
     )
 
 _aspect = intellij_module.aspect(

@@ -15,7 +15,6 @@
 load(":common.bzl", "intellij_common")
 
 _INFO = "intellij-info"
-_SYNC = "intellij-sync"
 _BUILD = "intellij-build"
 _DEBUG = "intellij-debug"
 _CC_TOOLS = "intellij-cc-tools"
@@ -33,9 +32,8 @@ def _build_depset(direct = None, *, transitive = None):
         transitive = transitive,
     )
 
-def _from_files(files = None, *, build_transitive = None, include_sync = True):
+def _from_files(files = None, *, build_transitive = None):
     return {
-        _SYNC: _source_depset(files) if include_sync else None,
         _BUILD: _build_depset(files, transitive = build_transitive),
     }
 
@@ -46,7 +44,6 @@ def _tools(group, files = None):
 
 intellij_output_groups = struct(
     INFO = _INFO,
-    SYNC = _SYNC,
     BUILD = _BUILD,
     DEBUG = _DEBUG,
     CC_TOOLS = _CC_TOOLS,
