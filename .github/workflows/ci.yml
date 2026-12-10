@@ -11,6 +11,9 @@ jobs:
     runs-on: Large-Linux-x64-16-64-for-intellij-aspect-public
 
     steps:
+    - name: install needed dependencies
+      run: sudo apt install -y gcc gdb binutils-gold
+
     - name: Checkout code
       uses: actions/checkout@v6
 
