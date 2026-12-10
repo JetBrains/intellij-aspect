@@ -80,7 +80,7 @@ def _registry_module_impl(ctx):
     return [
         DefaultInfo(files = depset(ctx.files.srcs + [source_json, metadata_json])),
         _RegistryModule(name = module_name, mapping = mapping),
-        TestModuleDep(name = module_name, version = "local", config = ctx.attr.config, flags = []),
+        TestModuleDep(name = module_name, version = "local", config = ctx.attr.config, flags = [], deps = depset()),
     ]
 
 registry_module = rule(

@@ -19,15 +19,19 @@ TestModuleDep = provider(
         "version": "str - The module version.",
         "config": "str - Optional extra MODULE.bazel content (extensions, register_toolchains).",
         "flags": "list[str] - Optional extra .bazelrc lines i.e. flags.",
+        "deps": "depset[TestModuleDep] - Modules that are added to every fixture using this module, including transitive ones.",
     },
 )
 
 def _test_module_dep_impl(ctx):
+    deps = [it[TestModuleDep] for it in ctx.attr.deps]
+
     return [TestModuleDep(
         name = ctx.attr.module_name or ctx.label.name,
         version = ctx.attr.version,
         config = ctx.attr.config,
         flags = ctx.attr.flags,
+        deps = depset(deps, transitive = [it.deps for it in deps]),
     )]
 
 test_module_dep = rule(
@@ -48,6 +52,11 @@ test_module_dep = rule(
         "flags": attr.string_list(
             default = [],
             doc = "Optional extra .bazelrc lines i.e. flags.",
+        ),
+        "deps": attr.label_list(
+            default = [],
+            providers = [TestModuleDep],
+            doc = "Modules that are automatically added to every fixture using this module. A module listed explicitly by the fixture takes precedence.",
         ),
     },
     provides = [TestModuleDep],
