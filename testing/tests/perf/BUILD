@@ -6,9 +6,8 @@ TAGS = [
 ]
 
 USE_CASES = [
-    ("", False, False),
-    ("-nosync", True, False),
-    ("-plain", True, True),
+    ("-nosync", False),
+    ("-plain", True),
 ]
 
 [
@@ -20,12 +19,11 @@ USE_CASES = [
             "kotlin",
         ],
         nobuildgroup = nobuild,
-        nosyncgroup = nosync,
         overlays = {"android": "@intellij_android//:project.zip"},
         project = "@intellij_community//:project.zip",
         tags = TAGS,
     )
-    for (extension, nosync, nobuild) in USE_CASES
+    for (extension, nobuild) in USE_CASES
 ]
 
 [
@@ -38,7 +36,6 @@ USE_CASES = [
             "python",
         ],
         nobuildgroup = nobuild,
-        nosyncgroup = nosync,
         project = "@google_pigweed//:project.zip",
         tags = TAGS,
         targets = [
@@ -46,7 +43,7 @@ USE_CASES = [
             "-//pw_build_info/...",
         ],
     )
-    for (extension, nosync, nobuild) in USE_CASES
+    for (extension, nobuild) in USE_CASES
 ]
 
 [
@@ -59,11 +56,10 @@ USE_CASES = [
             "java",
         ],
         nobuildgroup = nobuild,
-        nosyncgroup = nosync,
         project = "@bazelbuild_bazel//:project.zip",
         tags = TAGS,
     )
-    for (extension, nosync, nobuild) in USE_CASES
+    for (extension, nobuild) in USE_CASES
 ]
 
 [
@@ -75,9 +71,8 @@ USE_CASES = [
             "proto",
         ],
         nobuildgroup = nobuild,
-        nosyncgroup = nosync,
         project = "@bb_remote_execution//:project.zip",
         tags = TAGS,
     )
-    for (extension, nosync, nobuild) in USE_CASES
+    for (extension, nobuild) in USE_CASES
 ]

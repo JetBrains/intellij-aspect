@@ -119,18 +119,6 @@ The aspects define four output groups.
   `.dSYM` bundles. Requesting it under `--remote_download_toplevel`
   ensures that these files are available on disk.
 
-- **`intellij-sync`** -- An output group with relevant files that
-  are sources in the sense of bazel. This group is mainly for
-  historic reasons; it used to contain also certain generated
-  files where the effort of building was considered acceptable for
-  a non-building sync. However, it turned out that there wasn't
-  a reliable heuristics of which generated artifacts are "cheap
-  to build", especially as often generated tooling is involved.
-  Therefore, it was decided that this group should contain only
-  source files. Unless a setup with source files only living in the
-  remote execution will become relevant for an IDE use case, this
-  group will likely be removed in the future.
-
 ## Testing Infrastructure
 
 Tests live under `testing/` and are built around a matrix-based fixture system.

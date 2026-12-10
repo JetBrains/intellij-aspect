@@ -110,7 +110,7 @@ def _implementation(target, ctx, attr):
             imports = imports,
             generated_sources = artifact_location.from_files(generated_sources),
         ),
-        outputs = intellij_output_groups.from_files(generated_sources, include_sync = False),
+        outputs = intellij_output_groups.from_files(generated_sources),
     )
 
 _aspect = intellij_module.aspect(

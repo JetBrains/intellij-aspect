@@ -108,12 +108,6 @@ fun main(args: Array<String>): Unit = runBlocking {
     description = "Comma separated list of languages to deploy",
   ).required()
 
-  val noSyncGroup by parser.option(
-    ArgType.Boolean,
-    fullName = "nosyncgroup",
-    description = "Do not request the sync output group.",
-  ).default(false)
-
   val noBuildGroup by parser.option(
     ArgType.Boolean,
     fullName = "nobuildgroup",
@@ -207,7 +201,6 @@ fun main(args: Array<String>): Unit = runBlocking {
       buildList {
         addAll(listOf(OutputGroups.INFO))
         addAll(if (noBuildGroup) listOf() else listOf(OutputGroups.BUILD))
-        addAll(if (noSyncGroup) listOf() else listOf(OutputGroups.SYNC))
       }
 
     val report = context(Context(this, patterns, nobuild, extraFlags, logger, outputGroups)) {
