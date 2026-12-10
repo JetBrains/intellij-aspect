@@ -99,6 +99,30 @@ def merge_matrixes(matrixes):
 
     return TestMatrix(configs = configs)
 
+def _add_module_deps(modules):
+    """
+    Appends the deps of all modules to the list. Explicitly listed modules take
+    precedence over deps, conflicting versions between deps are an error.
+    """
+    explicit = {m.name: True for m in modules}
+    implicit = {}
+
+    for module in modules:
+        for dep in module.deps.to_list():
+            if dep.name in explicit:
+                continue
+
+            if dep.name in implicit and implicit[dep.name].version != dep.version:
+                fail("conflicting versions for implicit module dependency %s: %s and %s" % (
+                    dep.name,
+                    implicit[dep.name].version,
+                    dep.version,
+                ))
+
+            implicit[dep.name] = dep
+
+    return modules + implicit.values()
+
 def _test_matrix_impl(ctx):
     deps = [it[TestModuleDep] for it in ctx.attr.modules]
 
@@ -118,6 +142,8 @@ def _test_matrix_impl(ctx):
                 new_combinations.append(combo + [dep])
 
         module_combinations = new_combinations
+
+    module_combinations = [_add_module_deps(modules) for modules in module_combinations]
 
     configs = [
         TestConfig(
