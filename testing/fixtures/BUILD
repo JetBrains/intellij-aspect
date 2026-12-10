@@ -132,7 +132,12 @@ test_module_deps(
     versions = ["2.10.1"],
 )
 
+# The bazel_features version is part of the repo contents cache key of the LLVM
+# repository (~8 GB unpacked). Pinning it to the highest version required by any
+# fixture module avoids one LLVM copy per resolved bazel_features version.
 _TOOLCHAINS_LLVM_CONFIG = """
+bazel_dep(name = "bazel_features", version = "1.55.0")
+
 llvm = use_extension("@toolchains_llvm//toolchain/extensions:llvm.bzl", "llvm")
 llvm.toolchain(llvm_version = "23.1.3")
 use_repo(llvm, "llvm_toolchain")
