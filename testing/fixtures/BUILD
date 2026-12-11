@@ -10,7 +10,7 @@ test_module_deps(
     versions = [
         "0.1.1",
         "0.2.9",
-        "0.2.27",
+        "0.2.29",
     ],
 )
 
@@ -129,7 +129,7 @@ test_module_deps(
 
 test_module_deps(
     module_name = "apple_support",
-    versions = ["2.10.1"],
+    versions = ["2.13.0"],
 )
 
 test_module_deps(
