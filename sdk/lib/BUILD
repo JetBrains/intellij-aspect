@@ -9,6 +9,7 @@ java_resource_jar(
         "//config:aspect_ide.textproto",
         "//config:debug_aspect.textproto",
     ],
+    visibility = ["//testing/tests/sdk:__pkg__"],
 )
 
 kt_jvm_library(

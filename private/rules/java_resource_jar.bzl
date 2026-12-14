@@ -12,7 +12,13 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-load("//common:artifact_location.bzl", "artifact_location")
+# Copied from https://github.com/bazel-contrib/bazel-lib/blob/v3.2.0/lib/private/paths.bzl
+# Returns the path of a file relative to the root of its repository, also for external repositories.
+def _to_repository_relative_path(file):
+    if file.short_path.startswith("../"):
+        return file.short_path[file.short_path.find("/", 3) + 1:]
+    else:
+        return file.short_path
 
 def _java_resource_jar_impl(ctx):
     args = ctx.actions.args()
@@ -21,7 +27,7 @@ def _java_resource_jar_impl(ctx):
 
     entries = {}
     for file in ctx.files.srcs:
-        path = artifact_location.from_file(file).relative_path
+        path = _to_repository_relative_path(file)
         if path in entries:
             fail("conflicting resources for %s: %s and %s" % (path, entries[path].path, file.path))
 
