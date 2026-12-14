@@ -8,3 +8,12 @@ java_test(
   env = {"PATH": "/opt/test/bin:/bin:/usr/bin"},
   deps = ["//lib:util"],
 )
+java_test(
+  name = "sharded",
+  srcs = ["ShardedTest.java"],
+  test_class = "ShardedTest",
+  env_inherit = ["PROPERTIES"],
+  env = {"PATH": "/opt/test/bin:/bin:/usr/bin"},
+  deps = ["//lib:util"],
+  shard_count = 3,
+)
