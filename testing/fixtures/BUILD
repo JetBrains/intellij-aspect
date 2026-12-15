@@ -88,6 +88,7 @@ test_module_deps(
     versions = [
         "21.7",
         "36.2",
+        "37.0",
     ],
 )
 
