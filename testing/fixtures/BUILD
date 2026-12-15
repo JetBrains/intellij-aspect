@@ -29,7 +29,6 @@ test_module_deps(
     module_name = "rules_java",
     versions = [
         "8.16.1",
-        "9.3.0",
         "9.9.0",
         "10.0.0",
     ],
