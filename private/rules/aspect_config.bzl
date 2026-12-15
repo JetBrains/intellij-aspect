@@ -133,5 +133,5 @@ def aspect_config(name, modules, **kwargs):
     _aspect_config(
         name = name,
         modules = ["%s_%s" % (name, module.file) for module in modules],
-        **kwargs
+        **kwargs,
     )
