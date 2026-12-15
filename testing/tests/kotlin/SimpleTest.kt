@@ -88,13 +88,16 @@ class SimpleTest {
     )
     binaryJars.forEach(::assertBuilt)
 
-    // The fixtures build with rules_kotlin 2.2.0 and 2.3.20. Their toolchain wraps the stdlib files
-    // into a new JavaInfo without the source jars the imports declare, so none is reported. When the
-    // fixture matrix moves to a release that keeps them, the stdlib outputs carry the distribution's
-    // `-sources.jar` twins and this assertion changes to expect them.
+    // For older rules_kotlin 2.2.0 and 2.3.20, their toolchain wraps the stdlib files
+    // into a new JavaInfo without the source jars the imports declare, so none is reported.
+    // For new versions, the stdlib outputs carry the distribution's `-sources.jar` twins.
     info.stdlibJarsList.forEach { output ->
       assertThat(output.interfaceJarsList).isEmpty()
-      assertThat(output.sourceJarsList).isEmpty()
+      if (!output.sourceJarsList.isEmpty()) {
+        assertThat(output.sourceJarsList.map { it.relativePath }).containsExactlyElementsIn(
+          output.binaryJarsList.map { it.relativePath.dropLast(4) + "-sources.jar" },
+        )
+      }
     }
 
     assertThat(binaryJars).containsExactlyElementsIn(info.stdlibsList).inOrder()
