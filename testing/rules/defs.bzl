@@ -48,7 +48,7 @@ def test_module_deps(module_name, versions, **kwargs):
             name = "%s_%s" % (module_name, version.replace(".", "_")),
             module_name = module_name,
             version = version,
-            **kwargs
+            **kwargs,
         )
 
     native.alias(
@@ -181,7 +181,7 @@ def test_fixture(
         outputs = outputs,
         use_msys2 = use_msys2,
         extra_flags = extra_flags,
-        **kwargs
+        **kwargs,
     )
 
 def _derive_test_class(test):
@@ -233,7 +233,7 @@ def test_runner(test, fixture = None, fixtures = None, deps = None, env = None, 
         env = (env or {}) | {
             "ASPECT_FIXTURES": " ".join(["$(rlocationpaths %s)" % (f,) for f in all_fixtures]),
         },
-        **kwargs
+        **kwargs,
     )
 
 def junit_test(test, deps = None, associates = None, **kwargs):
@@ -256,5 +256,5 @@ def junit_test(test, deps = None, associates = None, **kwargs):
         name = name,
         runtime_deps = [name + "_lib"],
         test_class = _derive_test_class(test),
-        **kwargs
+        **kwargs,
     )

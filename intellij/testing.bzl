@@ -98,5 +98,5 @@ def intellij_aspect_test(name, deps, tags = [], **kwargs):
         name = name,
         targets = [build],
         tags = tags + (["no-ide"] if not "no-ide" in tags else []),
-        **kwargs
+        **kwargs,
     )
