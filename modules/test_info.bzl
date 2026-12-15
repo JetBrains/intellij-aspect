@@ -20,7 +20,10 @@ def _implementation(target, ctx, attr):
     if not ctx.rule.kind.endswith("_test"):
         return None
 
-    return intellij_module.result(intellij_common.struct(size = ctx.rule.attr.size))
+    return intellij_module.result(intellij_common.struct(
+        size = ctx.rule.attr.size,
+        shard_count = ctx.rule.attr.shard_count,
+    ))
 
 _aspect = intellij_module.aspect(
     provider = intellij_provider.TestInfo,

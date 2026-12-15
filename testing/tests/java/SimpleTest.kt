@@ -137,6 +137,22 @@ class SimpleTest {
     // Test environment is reported correctly
     assertThat(target.envInheritList).isEqualTo(listOf("PROPERTIES"))
     assertThat(target.envMap).isEqualTo(mapOf("PATH" to "/opt/test/bin:/bin:/usr/bin"))
+
+    // Test is reported as no sharding attribute set
+    assertThat(target.testInfo.shardCount).isLessThan(0)
+  }
+
+  @Test
+  fun testShardingReported() {
+    val target = aspect.findTarget("//test:sharded")
+
+    assertThat(target.hasJavaProvider()).isTrue()
+    assertThat(target.kind).isEqualTo("java_test")
+    assertThat(target.hasExecutableInfo()).isTrue()
+    assertThat(target.testonly).isTrue()
+
+    // Test is reported as having 3 shards
+    assertThat(target.testInfo.shardCount).isEqualTo(3)
   }
 
   @Test
