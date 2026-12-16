@@ -229,6 +229,6 @@ class DebugTest {
   @Test
   fun testShardCount() {
     val target = aspect.findTarget("//:sharded_test")
-    assertThat(target.testInfo.shardCount).isEqualTo(7);
+    assertThat(target.testInfo.shardCount).isEqualTo(7)
   }
 }
