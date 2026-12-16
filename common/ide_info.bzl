@@ -57,7 +57,7 @@ def _write_info(target, ctx, key, fields):
         "env": env,
         "srcs": [
             artifact_location.from_file(f)
-            for src in intellij_common.source_targets(ctx)
+            for src in intellij_common.srcs_sources_as_label_list(ctx)
             for f in src.files.to_list()
         ],
     }
