@@ -22,3 +22,21 @@ tool(
     name = "tool",
     srcs = [":generated"],
 )
+
+# Also, if sources are forwarded through a filegroup, they need to be materialized.
+
+genrule(
+    name = "indirect_src",
+    outs = ["indirect_src.txt"],
+    cmd = "touch $@",
+)
+
+filegroup(
+   name = "tool_srcs",
+   srcs = [":indirect_src"],
+)
+
+tool(
+    name = "tool_with_filegroup_srcs",
+    srcs = [":tool_srcs"],
+)

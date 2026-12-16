@@ -45,9 +45,13 @@ class FilegroupTest {
   }
 
   @Test
-  fun testSrcsAreNotBuilt() {
+  fun testBuildOutput() {
     val buildFiles = aspect.findOutputGroup(OutputGroups.BUILD)
+    // generated direct source file is built
     assertThatOutputGroup(buildFiles).containsFile("generated.txt")
+    // generated indirect source file is built
+    assertThatOutputGroup(buildFiles).containsFile("indirect_src.txt")
+    // pure filegroup artifacts are not built
     assertThatOutputGroup(buildFiles).doesNotContainFile("app.dist/app.jar")
     assertThatOutputGroup(buildFiles).doesNotContainFile("app.config")
   }
