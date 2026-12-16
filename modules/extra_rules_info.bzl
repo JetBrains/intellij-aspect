@@ -19,6 +19,7 @@ load(":module.bzl", "intellij_module")
 
 # rule kinds to include in outputs, even though no special information is available
 EXTRA_RULES = [
+    "filegroup",
     "sh_binary",
     "sh_library",
     "genrule",
@@ -31,6 +32,11 @@ def _get_deps(ctx):
     if ctx.rule.kind == "genrule":
         return {
             intellij_deps.TOOL: intellij_deps.collect(ctx, ["tools"]),
+        }
+    if ctx.rule.kind == "filegroup":
+        return {
+            intellij_deps.EXPORTED_COMPILE_TIME: intellij_deps.collect(ctx, ["srcs"]),
+            intellij_deps.RUNTIME: intellij_deps.collect(ctx, ["data"]),
         }
     return None
 
