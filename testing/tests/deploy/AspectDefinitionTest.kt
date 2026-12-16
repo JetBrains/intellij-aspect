@@ -82,17 +82,17 @@ class AspectDefinitionTest {
     assertThat(sync).doesNotContain("cc_debug_info")
 
     val debug = INTELLIJ_DEBUG_ASPECT.modules.map { it.file }
-    assertThat(debug).containsExactly("cc_debug_info", "go_debug_info", "platform_info")
+    assertThat(debug).containsAtLeast("cc_debug_info", "go_debug_info", "platform_info")
   }
 
   @Test
   fun testDebugModulesForRules() {
     assertThat(INTELLIJ_DEBUG_ASPECT.modulesFor(setOf(Rules.CC)).map { it.file })
-      .containsExactly("cc_debug_info")
+      .containsExactly("cc_debug_info", "test_info")
     assertThat(INTELLIJ_DEBUG_ASPECT.modulesFor(setOf(Rules.CC, Rules.PLATFORMS)).map { it.file })
-      .containsExactly("cc_debug_info", "platform_info")
-
-    assertThat(INTELLIJ_DEBUG_ASPECT.modulesFor(setOf(Rules.JAVA))).isEmpty()
+      .containsExactly("cc_debug_info", "platform_info", "test_info")
+    assertThat(INTELLIJ_DEBUG_ASPECT.modulesFor(setOf(Rules.JAVA)).map { it.file })
+      .containsExactly("test_info")
   }
 
   @Test

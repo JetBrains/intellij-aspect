@@ -13,3 +13,9 @@ cc_test(
     size = "small",
 )
 
+cc_test(
+    name = "sharded_test",
+    srcs = ["test.cc"],
+    size = "small",
+    shard_count = 7,
+)

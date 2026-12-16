@@ -80,6 +80,7 @@ class DebugTest {
       "params/_objs/params/params.o",
       "params/libparams.a",
       "_objs/test/test.o",
+      "_objs/sharded_test/test.o",
     )
   }
 
@@ -127,6 +128,8 @@ class DebugTest {
       "lib/liblib.a",
       "params/_objs/params/params.pic.o",
       "params/libparams.a",
+      "_objs/sharded_test/test.pic.o",
+      "sharded_test.dwp",
     )
   }
 
@@ -179,6 +182,8 @@ class DebugTest {
       "params/params.lib",
       "_objs/test/test.obj",
       "test.pdb",
+      "_objs/sharded_test/test.obj",
+      "sharded_test.pdb",
     )
   }
 
@@ -224,5 +229,11 @@ class DebugTest {
     val compileAction = target.ccDebugInfo.compileActionsList.single()
     assertThat(compileAction.argumentsList).contains("-DPARAMS_3999")
     assertThat(compileAction.argumentsList.filter { it.startsWith("@") }).isEmpty()
+  }
+
+  @Test
+  fun testShardCount() {
+    val target = aspect.findTarget("//:sharded_test")
+    assertThat(target.testInfo.shardCount).isEqualTo(7)
   }
 }
