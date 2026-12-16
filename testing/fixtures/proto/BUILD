@@ -6,13 +6,14 @@ package(
 )
 
 _MODULES = [
-    "//testing/fixtures:rules_java_9_3_0",
+    "//testing/fixtures:rules_java_latest",
     "//testing/fixtures:protobuf_36_2",
+    "//testing/fixtures:protobuf_latest",
     "//testing/fixtures:toolchains_llvm_latest",
 ]
 
 _RULES_PROTO_MODULES = [
-    "//testing/fixtures:rules_java_9_3_0",
+    "//testing/fixtures:rules_java_9_9_0",
     "//testing/fixtures:rules_proto_7_1_0",
     "//testing/fixtures:toolchains_llvm_latest",
 ]

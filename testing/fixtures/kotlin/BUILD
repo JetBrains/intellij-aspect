@@ -6,8 +6,13 @@ package(
 )
 
 _MODULES = [
-    "//testing/fixtures:rules_kotlin_2_3_20",
+    "//testing/fixtures:rules_kotlin_latest",
     "//testing/fixtures:toolchains_llvm_latest",
+]
+
+_MODULES_FULL = _MODULES + [
+    "//testing/fixtures:rules_kotlin_2_3_20",
+    "//testing/fixtures:rules_kotlin_2_4_21",
 ] + select({
     # rules_kotlin 2.2.x can fail on Windows with: LAUNCHER ERROR: Rlocation failed on ... annotations-13.0.jar
     # https://github.com/bazel-contrib/rules_kotlin/issues/1300
@@ -19,15 +24,10 @@ _MOUDLES_WITH_JAVA = _MODULES + [
     "//testing/fixtures:rules_java_latest",
 ]
 
-_MODULES_KSP = [
-    "//testing/fixtures:rules_kotlin_latest",
-    "//testing/fixtures:toolchains_llvm_latest",
-]
-
 test_fixture(
     name = "simple",
     srcs = glob(["simple/**"]),
-    modules = _MODULES,
+    modules = _MODULES_FULL,
     outputs = "build",
     rule_sets = ["kotlin"],
     targets = [
@@ -63,7 +63,7 @@ test_fixture(
 test_fixture(
     name = "ksp",
     srcs = glob(["ksp/**"]),
-    modules = _MODULES_KSP,
+    modules = _MODULES,
     outputs = "build",
     rule_sets = ["kotlin"],
     targets = [
