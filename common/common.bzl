@@ -19,6 +19,9 @@ load(":version.bzl", "bazel_version")
 _FALLBACK_CONFIG = "00000f1"
 _FALLBACK_EXEC_CONFIG = "00000f2"
 
+# rule kinds whose srcs attribute holds inputs to bundle, not source files
+_SRCS_AS_INPUTS_KINDS = ["filegroup"]
+
 def _struct(**kwargs):
     """A replacement for standard `struct` function that omits the fields with None value."""
 
@@ -101,6 +104,13 @@ def _attr_as_list(ctx, name, strict = False):
 def _attr_as_label_list(ctx, name, strict = False):
     """Returns the attr as a list of targets. Filters out everything except targets."""
     return [it for it in _attr_as_list(ctx, name, strict) if type(it) == "Target"]
+
+def _source_targets(ctx):
+    """Returns the targets of the srcs attribute that hold source files of the target. A filegroup has no source files."""
+    if ctx.rule.kind in _SRCS_AS_INPUTS_KINDS:
+        return []
+
+    return _attr_as_label_list(ctx, "srcs")
 
 def _attr_as_info_list(ctx, name, strict = False):
     """Returns the attr as a list of IntelliJInfo. Filters out everything except targets."""
@@ -195,6 +205,7 @@ intellij_common = struct(
     attr_as_string_list = _attr_as_string_list,
     attr_as_dict = _attr_as_dict,
     attr_as_string_dict = _attr_as_string_dict,
+    source_targets = _source_targets,
     is_exec_configuration = _is_exec_configuration,
     is_intellij_aspect_id = _is_intellij_aspect_id,
     target_key = _target_key,

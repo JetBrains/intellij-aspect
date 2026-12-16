@@ -35,6 +35,19 @@ test_fixture(
 )
 
 test_fixture(
+    name = "filegroup",
+    srcs = glob(["filegroup/**"]),
+    modules = [],
+    outputs = "build",
+    rule_sets = [],
+    targets = [
+        "//:app_config",
+        "//:tool",
+    ],
+    use_msys2 = True,
+)
+
+test_fixture(
     name = "custom_rules",
     srcs = glob(["custom_rules/**"]),
     modules = [],

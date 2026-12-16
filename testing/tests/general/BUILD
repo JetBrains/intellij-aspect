@@ -31,6 +31,11 @@ test_runner(
 )
 
 test_runner(
+    fixture = "//testing/fixtures/general:filegroup",
+    test = "FilegroupTest.kt",
+)
+
+test_runner(
     fixture = "//testing/fixtures/general:custom_rules",
     test = "CustomRuleTest.kt",
 )

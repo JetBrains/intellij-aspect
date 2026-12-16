@@ -55,7 +55,11 @@ def _write_info(target, ctx, key, fields):
         "testonly": getattr(ctx.rule.attr, "testonly", False),
         "env_inherit": intellij_common.attr_as_string_list(ctx, "env_inherit", strict = True),
         "env": env,
-        "srcs": artifact_location.from_attr(ctx, "srcs"),
+        "srcs": [
+            artifact_location.from_file(f)
+            for src in intellij_common.source_targets(ctx)
+            for f in src.files.to_list()
+        ],
     }
     return _write_info_file(target, ctx, key, info)
 

@@ -1,0 +1,24 @@
+load(":dist.bzl", "dist", "tool")
+
+dist(
+    name = "app",
+)
+
+# the only output is app.config, so Bazel reports the filegroup as executable
+filegroup(
+    name = "app_config",
+    srcs = [":app"],
+    output_group = "config",
+)
+
+genrule(
+    name = "generated",
+    outs = ["generated.txt"],
+    cmd = "touch $@",
+)
+
+# the srcs of any other rule are sources, so the aspect builds the generated ones
+tool(
+    name = "tool",
+    srcs = [":generated"],
+)
