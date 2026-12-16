@@ -3,6 +3,7 @@ load("//modules:cc_debug_info.bzl", cc_debug_info = "module")
 load("//modules:go_debug_info.bzl", go_debug_info = "module")
 load("//modules:platform_info.bzl", platform_info = "module")
 load("//modules:rules_proto_info.bzl", rules_proto_info = "module")
+load("//modules:test_info.bzl", test_info = "module")
 load("//private/rules:aspect_config.bzl", "aspect_config")
 load("//private/rules:aspect_lib.bzl", "aspect_lib")
 
@@ -41,6 +42,7 @@ aspect_config(
         cc_debug_info,
         go_debug_info,
         platform_info,
+        test_info,
     ],
     visibility = ["//sdk/lib:__pkg__"],
 )

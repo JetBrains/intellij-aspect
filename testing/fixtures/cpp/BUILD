@@ -66,8 +66,7 @@ test_fixture(
     ],
     strip_prefix = "simple",
     targets = [
-        "//:main",
-        "//:test",
+        "//:all",
         "//params",
     ],
     use_msys2 = True,

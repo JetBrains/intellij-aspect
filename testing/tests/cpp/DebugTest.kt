@@ -225,4 +225,10 @@ class DebugTest {
     assertThat(compileAction.argumentsList).contains("-DPARAMS_3999")
     assertThat(compileAction.argumentsList.filter { it.startsWith("@") }).isEmpty()
   }
+
+  @Test
+  fun testShardCount() {
+    val target = aspect.findTarget("//:sharded_test")
+    assertThat(target.testInfo.shardCount).isEqualTo(7);
+  }
 }
