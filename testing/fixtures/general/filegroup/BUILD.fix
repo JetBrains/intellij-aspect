@@ -40,3 +40,31 @@ tool(
     name = "tool_with_filegroup_srcs",
     srcs = [":tool_srcs"],
 )
+
+# File groups of different sizes
+
+[ genrule(
+      name = "file%d" % (number,),
+      outs = ["file%d.txt" % (number,)],
+      cmd = "touch $@",
+ ) for number in [1, 2] ]
+
+filegroup(
+    name = "empty",
+    srcs = [],
+)
+
+filegroup(
+    name = "one",
+    srcs = [":file1"],
+)
+
+filegroup(
+    name = "two",
+    srcs = [":file1", ":file2"],
+)
+
+filegroup(
+    name = "groups",
+    srcs = [":empty", ":one", ":two"]
+)

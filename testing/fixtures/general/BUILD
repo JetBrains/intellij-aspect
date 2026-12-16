@@ -44,6 +44,7 @@ test_fixture(
         "//:app_config",
         "//:tool",
         "//:tool_with_filegroup_srcs",
+        "//:groups",
     ],
     use_msys2 = True,
 )
