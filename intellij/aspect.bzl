@@ -116,7 +116,7 @@ def _merge_target_info(builder, target, ctx, results):
         intellij_output_groups.BUILD,
         [
             file
-            for target in intellij_common.source_targets(ctx)
+            for target in intellij_common.srcs_sources_as_label_list(ctx)
             for file in (target[DefaultInfo].files or depset()).to_list()
             if not file.is_source
         ],

@@ -24,6 +24,12 @@ def _implementation(target, ctx, attr):
     if not files_to_run or getattr(files_to_run, "executable", None) == None:
         return None
 
+    # Targets of kind "filegroup" are special, in that they can contain a non-trival
+    # files_to_run.executable (they do iff there is precisely one generated file in "srcs"),
+    # but are not executable themselves.
+    if ctx.rule.kind == "filegroup":
+        return None
+
     return intellij_module.result(
         intellij_common.struct(
             executable_file = artifact_location.from_file(files_to_run.executable),

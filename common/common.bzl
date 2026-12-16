@@ -19,9 +19,6 @@ load(":version.bzl", "bazel_version")
 _FALLBACK_CONFIG = "00000f1"
 _FALLBACK_EXEC_CONFIG = "00000f2"
 
-# rule kinds whose srcs attribute holds inputs to bundle, not source files
-_SRCS_AS_INPUTS_KINDS = ["filegroup"]
-
 def _struct(**kwargs):
     """A replacement for standard `struct` function that omits the fields with None value."""
 
@@ -105,9 +102,12 @@ def _attr_as_label_list(ctx, name, strict = False):
     """Returns the attr as a list of targets. Filters out everything except targets."""
     return [it for it in _attr_as_list(ctx, name, strict) if type(it) == "Target"]
 
-def _source_targets(ctx):
-    """Returns the targets of the srcs attribute that hold source files of the target. A filegroup has no source files."""
-    if ctx.rule.kind in _SRCS_AS_INPUTS_KINDS:
+def _srcs_sources_as_label_list(ctx):
+    """Returns the targets of the srcs attribute if those are sources of the rule."""
+
+    # Normally, the "srcs" attribute refers to sources. The "filegroup" rule, however, is special: here "srcs" are, in
+    # fact, compile-time dependencies; in fact, the "filegroup" rule has no sources in the proper sense.
+    if ctx.rule.kind == "filegroup":
         return []
 
     return _attr_as_label_list(ctx, "srcs")
@@ -205,7 +205,7 @@ intellij_common = struct(
     attr_as_string_list = _attr_as_string_list,
     attr_as_dict = _attr_as_dict,
     attr_as_string_dict = _attr_as_string_dict,
-    source_targets = _source_targets,
+    srcs_sources_as_label_list = _srcs_sources_as_label_list,
     is_exec_configuration = _is_exec_configuration,
     is_intellij_aspect_id = _is_intellij_aspect_id,
     target_key = _target_key,
