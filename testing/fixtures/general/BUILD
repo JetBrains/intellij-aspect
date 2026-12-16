@@ -44,6 +44,7 @@ test_fixture(
         "//:app_config",
         "//:tool",
     ],
+    use_msys2 = True,
 )
 
 test_fixture(
