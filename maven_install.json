@@ -4,7 +4,7 @@
     "com.fasterxml.jackson.core:jackson-databind": 1850436318,
     "com.google.code.findbugs:jsr305": 495355163,
     "com.google.code.gson:gson": 266105453,
-    "com.google.errorprone:error_prone_annotations": -184063238,
+    "com.google.errorprone:error_prone_annotations": -1981014597,
     "com.google.guava:guava": -1528933390,
     "com.google.j2objc:j2objc-annotations": 2003271689,
     "com.google.truth:truth": 1696781452,
@@ -31,13 +31,13 @@
     "com.github.ajalt.mordant:mordant-jvm-jna-jvm": -168943946,
     "com.google.auto.value:auto-value-annotations": 641018093,
     "com.google.code.findbugs:jsr305": 870839855,
-    "com.google.code.gson:gson": -1712708694,
-    "com.google.errorprone:error_prone_annotations": 88463668,
+    "com.google.code.gson:gson": 726096586,
+    "com.google.errorprone:error_prone_annotations": -79427029,
     "com.google.guava:failureaccess": 1715931538,
-    "com.google.guava:guava": 606859196,
+    "com.google.guava:guava": -1460993710,
     "com.google.guava:listenablefuture": 1079558157,
     "com.google.j2objc:j2objc-annotations": -1008747351,
-    "com.google.truth:truth": -2057826071,
+    "com.google.truth:truth": 2134201980,
     "com.pinterest.ktlint:ktlint-cli": 1773689158,
     "com.pinterest.ktlint:ktlint-cli-reporter-baseline": -1533034062,
     "com.pinterest.ktlint:ktlint-cli-reporter-checkstyle": 1343308877,
@@ -181,9 +181,9 @@
     },
     "com.google.errorprone:error_prone_annotations": {
       "shasums": {
-        "jar": "cd2d6921538eaa749a38b026c7a2bebad8c4d461add3177ddc07187755fac644"
+        "jar": "9f3877ad183ae1bd881f5fa609e3a912652e93b7b60029aa3b416c28adfa2829"
       },
-      "version": "2.53.0"
+      "version": "2.54.0"
     },
     "com.google.guava:failureaccess": {
       "shasums": {
