@@ -121,12 +121,12 @@ The aspects define four output groups.
 
 ## Compile commands for clangd
 
-The BCR module ships a `compile_commands` rule in [`ccdb/defs.bzl`](ccdb/defs.bzl) that writes
+The BCR module ships a `compile_commands` rule in [`tools/ccdb/defs.bzl`](tools/ccdb/defs.bzl) that writes
 a `compile_commands.json` for the C and C++ sources of one package. Add one to every package
 you work on and list the package's targets, private targets included:
 
 ```starlark
-load("@intellij_aspect//ccdb:defs.bzl", "compile_commands")
+load("@intellij_aspect//tools/ccdb:defs.bzl", "compile_commands")
 
 compile_commands(
     name = "compile_commands",

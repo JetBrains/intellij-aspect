@@ -17,7 +17,7 @@ load("//common:common.bzl", "intellij_common")
 load("//common:provider.bzl", "intellij_provider")
 load(":module.bzl", "intellij_module")
 
-# replaced with the absolute execution root when the compile commands are written, see //ccdb:defs.bzl
+# replaced with the absolute execution root when the compile commands are written, see //tools/ccdb:defs.bzl
 EXECROOT_PLACEHOLDER = "{EXECROOT}"
 
 CPP_EXTENSIONS = ["cc", "cpp", "cxx", "c++", "C"]

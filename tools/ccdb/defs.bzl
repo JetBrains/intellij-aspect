@@ -16,7 +16,7 @@ load("//common:provider.bzl", "intellij_provider")
 load("//intellij:aspect.bzl", "intellij_configure_aspect")
 load("//modules:cc_info.bzl", cc_info = "module")
 load("//modules:cc_toolchain_info.bzl", cc_toolchain_info = "module")
-load("//modules:compile_commands_info.bzl", "EXECROOT_PLACEHOLDER", compile_commands_info = "module")
+load("//modules:compile_commands_info.bzl", compile_commands_info = "module")
 load("//modules:module.bzl", "intellij_module")
 
 # Only visits the listed targets and their cc toolchain. The compilation context of a target
@@ -33,33 +33,6 @@ _XCODE_PLACEHOLDERS = {
     "__BAZEL_XCODE_DEVELOPER_DIR__": "DEVELOPER_DIR",
     "__BAZEL_XCODE_SDKROOT__": "SDKROOT",
 }
-
-# Fills in the paths only known during execution: the execution root and, for Apple toolchains,
-# the Xcode paths. Arguments are the template, the output and pairs of a toolchain index and the
-# file with the Xcode environment resolved for that toolchain (see intellij_actions.expand_env).
-_EXPAND_COMMAND = """set -eu
-template="$1"
-output="$2"
-shift 2
-
-script="$(mktemp)"
-trap 'rm -f "$script"' EXIT
-
-printf 's|%%s|%%s|g\\n' "%s" "$PWD" "__BAZEL_EXECUTION_ROOT__" "$PWD" > "$script"
-
-while [ $# -gt 0 ]; do
-  index="$1"
-  file="$2"
-  shift 2
-
-  # the file holds <name>=<value> entries, each terminated by a null character
-  tr '\\000' '\\n' < "$file" | while IFS='=' read -r name value; do
-    printf 's|__BAZEL_XCODE_%%s_%%s__|%%s|g\\n' "$name" "$index" "$value"
-  done >> "$script"
-done
-
-sed -f "$script" "$template" > "$output"
-""" % EXECROOT_PLACEHOLDER
 
 def _with_xcode_index(entry, index):
     """Makes the Xcode placeholders of the entry specific to the toolchain with the given index."""
@@ -100,6 +73,7 @@ def _compile_commands_impl(ctx):
     database = ctx.actions.declare_file("compile_commands.json")
 
     args = ctx.actions.args()
+    args.add(ctx.file._expand)
     args.add(database_template)
     args.add(database)
     for index, xcode_info in enumerate(xcode_infos):
@@ -107,9 +81,9 @@ def _compile_commands_impl(ctx):
         args.add(xcode_info)
 
     ctx.actions.run_shell(
-        inputs = [database_template] + xcode_infos,
+        inputs = [ctx.file._expand, database_template] + xcode_infos,
         outputs = [database],
-        command = _EXPAND_COMMAND,
+        command = 'sh "$@"',
         arguments = [args],
         mnemonic = "IntelliJCompileCommands",
         progress_message = "Writing compile commands for %{label}",
@@ -138,6 +112,10 @@ directory with `--path-mappings=<workspace>=<bazel-bin>`.
             mandatory = True,
             aspects = [_aspect],
             doc = "targets whose sources are added to the database",
+        ),
+        "_expand": attr.label(
+            default = Label(":expand.sh"),
+            allow_single_file = True,
         ),
     },
 )
