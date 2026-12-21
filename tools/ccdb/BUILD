@@ -10,5 +10,4 @@ aspect_lib(
         "expand.sh",
     ],
     visibility = ["//:__pkg__"],
-    exports = ["expand.sh"],
 )
