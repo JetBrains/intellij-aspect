@@ -12,8 +12,6 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-"""Package-local compilation databases for clangd."""
-
 load("//common:provider.bzl", "intellij_provider")
 load("//intellij:aspect.bzl", "intellij_configure_aspect")
 load("//modules:cc_info.bzl", cc_info = "module")
@@ -30,32 +28,69 @@ _aspect = intellij_configure_aspect(
     attr_aspects = ["_cc_toolchain"],
 )
 
+# Xcode placeholders of Apple toolchains and the variable of the resolved Xcode environment they are replaced with
+_XCODE_PLACEHOLDERS = {
+    "__BAZEL_XCODE_DEVELOPER_DIR__": "DEVELOPER_DIR",
+    "__BAZEL_XCODE_SDKROOT__": "SDKROOT",
+}
+
 # Fills in the paths only known during execution: the execution root and, for Apple toolchains,
-# the Xcode paths. The action runs with the environment of the toolchain, which makes Bazel
-# resolve DEVELOPER_DIR and SDKROOT (see intellij_actions.expand_env).
+# the Xcode paths. Arguments are the template, the output and pairs of a toolchain index and the
+# file with the Xcode environment resolved for that toolchain (see intellij_actions.expand_env).
 _EXPAND_COMMAND = """set -eu
-sed \\
-  -e "s|%s|$PWD|g" \\
-  -e "s|__BAZEL_EXECUTION_ROOT__|$PWD|g" \\
-  -e "s|__BAZEL_XCODE_DEVELOPER_DIR__|${DEVELOPER_DIR:-__BAZEL_XCODE_DEVELOPER_DIR__}|g" \\
-  -e "s|__BAZEL_XCODE_SDKROOT__|${SDKROOT:-__BAZEL_XCODE_SDKROOT__}|g" \\
-  "$1" > "$2"
+template="$1"
+output="$2"
+shift 2
+
+script="$(mktemp)"
+trap 'rm -f "$script"' EXIT
+
+printf 's|%%s|%%s|g\\n' "%s" "$PWD" "__BAZEL_EXECUTION_ROOT__" "$PWD" > "$script"
+
+while [ $# -gt 0 ]; do
+  index="$1"
+  file="$2"
+  shift 2
+
+  # the file holds <name>=<value> entries, each terminated by a null character
+  tr '\\000' '\\n' < "$file" | while IFS='=' read -r name value; do
+    printf 's|__BAZEL_XCODE_%%s_%%s__|%%s|g\\n' "$name" "$index" "$value"
+  done >> "$script"
+done
+
+sed -f "$script" "$template" > "$output"
 """ % EXECROOT_PLACEHOLDER
+
+def _with_xcode_index(entry, index):
+    """Makes the Xcode placeholders of the entry specific to the toolchain with the given index."""
+    arguments = []
+    for argument in entry.arguments:
+        for placeholder, name in _XCODE_PLACEHOLDERS.items():
+            argument = argument.replace(placeholder, "__BAZEL_XCODE_%s_%d__" % (name, index))
+        arguments.append(argument)
+
+    return struct(directory = entry.directory, file = entry.file, arguments = arguments)
 
 def _compile_commands_impl(ctx):
     entries = []
-    environment = None
+
+    # the resolved Xcode environments of the toolchains used by deps, deps can resolve different toolchains
+    xcode_infos = []
 
     for dep in ctx.attr.deps:
         result = intellij_module.lookup_target(dep, intellij_provider.CompileCommandsInfo)
         if not result or not result.entries:
             continue
 
-        entries.extend(result.entries)
+        if not result.xcode_info:
+            entries.extend(result.entries)
+            continue
 
-        # all deps are built in the configuration of this rule and resolve the same cc toolchain
-        if environment == None:
-            environment = result.environment
+        if result.xcode_info not in xcode_infos:
+            xcode_infos.append(result.xcode_info)
+
+        index = xcode_infos.index(result.xcode_info)
+        entries.extend([_with_xcode_index(it, index) for it in result.entries])
 
     database_template = ctx.actions.declare_file(ctx.label.name + ".compile_commands.json.tpl")
     ctx.actions.write(database_template, json.encode_indent(entries) + "\n")
@@ -64,12 +99,18 @@ def _compile_commands_impl(ctx):
     # to the bin directory (--path-mappings) this is the directory of the package's sources
     database = ctx.actions.declare_file("compile_commands.json")
 
+    args = ctx.actions.args()
+    args.add(database_template)
+    args.add(database)
+    for index, xcode_info in enumerate(xcode_infos):
+        args.add(str(index))
+        args.add(xcode_info)
+
     ctx.actions.run_shell(
-        inputs = [database_template],
+        inputs = [database_template] + xcode_infos,
         outputs = [database],
         command = _EXPAND_COMMAND,
-        arguments = [database_template.path, database.path],
-        env = environment or {},
+        arguments = [args],
         mnemonic = "IntelliJCompileCommands",
         progress_message = "Writing compile commands for %{label}",
         # the action has to run in the execution root of this machine, the result must not be shared

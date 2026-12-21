@@ -64,7 +64,7 @@ def _entry(ctx, info, toolchain, file):
     )
 
 def _find_toolchain(ctx):
-    """Returns the toolchain info forwarded by the resolved cc toolchain, or None."""
+    """Returns the toolchain info and the Xcode info file forwarded by the resolved cc toolchain, or None."""
 
     # toolchains are only visited through toolchains_aspects on recent Bazel versions,
     # older versions reach the toolchain through the implicit _cc_toolchain attribute
@@ -81,7 +81,7 @@ def _find_toolchain(ctx):
 
         result = intellij_module.lookup_target(candidate, intellij_provider.CompileCommandsInfo)
         if result and result.toolchain:
-            return result.toolchain
+            return result
 
     return None
 
@@ -91,16 +91,23 @@ def _implementation(target, ctx, attr):
     if toolchain_result:
         return intellij_module.result(
             None,
-            cross_target_internal_value = struct(toolchain = toolchain_result.value, entries = []),
+            cross_target_internal_value = struct(
+                toolchain = toolchain_result.value,
+                # file with the Xcode environment resolved during execution, None for non-Apple toolchains
+                xcode_info = getattr(toolchain_result.internal_value, "xcode_info", None),
+                entries = [],
+            ),
         )
 
     info_result = intellij_module.lookup_self(attr, intellij_provider.CcInfo)
     if not info_result:
         return None
 
-    toolchain = _find_toolchain(ctx)
-    if not toolchain:
+    toolchain_forward = _find_toolchain(ctx)
+    if not toolchain_forward:
         return None
+
+    toolchain = toolchain_forward.toolchain
 
     entries = [
         _entry(ctx, info_result.value, toolchain, file)
@@ -117,7 +124,7 @@ def _implementation(target, ctx, attr):
         cross_target_internal_value = struct(
             toolchain = None,
             entries = entries,
-            environment = getattr(toolchain, "c_environment", {}),
+            xcode_info = toolchain_forward.xcode_info,
         ),
     )
 
