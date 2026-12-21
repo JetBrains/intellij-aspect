@@ -1,0 +1,15 @@
+load("@intellij_aspect//tools/ccdb:defs.bzl", "compile_commands")
+load("@rules_cc//cc:cc_library.bzl", "cc_library")
+
+cc_library(
+    name = "other",
+    srcs = ["other.cc"],
+    hdrs = ["other.h"],
+    defines = ["OTHER_DEFINE"],
+    visibility = ["//visibility:public"],
+)
+
+compile_commands(
+    name = "compile_commands",
+    deps = [":other"],
+)

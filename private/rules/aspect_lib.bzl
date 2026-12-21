@@ -26,9 +26,16 @@ def _aspect_lib_impl(ctx):
         for file in dep[DefaultInfo].files.to_list():
             map[artifact_location.from_file(file).relative_path] = file
 
-    # generate an empty build file
+    # generate a build file exporting all files of the package, so they can be referenced by labels
+    prefix = ctx.label.package + "/"
+    exports = sorted([path.removeprefix(prefix) for path in map if path.startswith(prefix)])
+
+    content = "# generated BUILD file\n"
+    if exports:
+        content += "\nexports_files(%s)\n" % json.encode(exports)
+
     build_file = ctx.actions.declare_file("BUILD.bazel")
-    ctx.actions.write(build_file, "# generated BUILD file")
+    ctx.actions.write(build_file, content)
 
     map["%s/BUILD" % ctx.label.package] = build_file
 

@@ -57,6 +57,13 @@ bazel_registry.bcr(
     commit = "06d550648d8309f5c699de393a9c41b30780e325",
     sha256 = "d0a537f67533cc058ccc115f04019d26b1eb8b040b0014bce00b7b96e53cb2c9",
 )
+bazel_registry.clangd(
+    sha256 = {
+        "linux": "e53b1a96196095faedb7642cf64964f7fb9ad4a0c1f00dd2c172a3d9dcbafdfd",
+        "mac": "1082e6638223b785ca2daf0939f13afcd0bb95c84ee9a4bbaff4745365159253",
+    },
+    version = "23.1.0",
+)
 bazel_registry.project(
     name = "intellij_android",
     sha256 = "6a028768f90220d580935ccb16f21ec6885b801f1f8e005a139cbededb437748",
@@ -94,6 +101,7 @@ use_repo(
     "bazelisk",
     "bb_remote_execution",
     "bcr_archive",
+    "clangd",
     "google_pigweed",
     "intellij_android",
     "intellij_community",

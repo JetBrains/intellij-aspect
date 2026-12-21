@@ -154,6 +154,8 @@ def _implementation(target, ctx, attrs):
 
     return intellij_module.result(
         value = info,
+        # the resolved Xcode environment, used by compile_commands_info
+        internal_value = intellij_common.struct(xcode_info = xcode_info_file),
         outputs = intellij_output_groups.tools(intellij_output_groups.CC_TOOLS, outputs),
     )
 

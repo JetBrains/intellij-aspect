@@ -30,6 +30,7 @@ pkg_filegroup(
         "//config",
         "//intellij",
         "//modules",
+        "//tools/ccdb",
     ],
 )
 

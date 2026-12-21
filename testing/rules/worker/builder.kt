@@ -155,7 +155,7 @@ private fun Sandbox.captureGeneratedFiles(files: Set<Path>): Map<String, ByteStr
 }
 
 @Throws(IOException::class)
-private fun Sandbox.deployBcrAspect(archive: String): Path {
+fun Sandbox.deployBcrAspect(archive: String): Path {
   val directory = createDirectory("aspect")
   unzip(Path.of(archive), directory)
 
