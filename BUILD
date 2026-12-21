@@ -26,6 +26,7 @@ pkg_filegroup(
     name = "bcr_sources",
     srcs = [
         ":bcr_module",
+        "//ccdb",
         "//common",
         "//config",
         "//intellij",

@@ -119,6 +119,36 @@ The aspects define four output groups.
   `.dSYM` bundles. Requesting it under `--remote_download_toplevel`
   ensures that these files are available on disk.
 
+## Compile commands for clangd
+
+The BCR module ships a `compile_commands` rule in [`ccdb/defs.bzl`](ccdb/defs.bzl) that writes
+a `compile_commands.json` for the C and C++ sources of one package. Add one to every package
+you work on and list the package's targets, private targets included:
+
+```starlark
+load("@intellij_aspect//ccdb:defs.bzl", "compile_commands")
+
+compile_commands(
+    name = "compile_commands",
+    deps = [":lib", ":main"],
+)
+```
+
+`bazel build //pkg:compile_commands` writes `bazel-bin/pkg/compile_commands.json` with the paths of
+this machine. The flags are derived from the `CcInfo` of the targets and their C++ toolchain, the
+sources are not compiled. Only the listed targets are visited: their compilation context already
+carries the flags of their dependencies, and sources of other packages are covered by the database
+of that package.
+
+clangd uses the closest `compile_commands.json` above a source file. Map the workspace to the bin
+directory, then clangd finds the database of every package without any `.clangd` file:
+
+```sh
+clangd --path-mappings=<workspace>=$(bazel info bazel-bin)
+```
+
+Without the mapping, a symlink `pkg/compile_commands.json` to the database works as well.
+
 ## Testing Infrastructure
 
 Tests live under `testing/` and are built around a matrix-based fixture system.

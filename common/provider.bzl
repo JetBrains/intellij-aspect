@@ -36,6 +36,7 @@ _IntelliJTestInfo = _create_module_provider()
 _IntelliJExtraRulesInfo = _create_module_provider()
 _IntelliJCcInfo = _create_module_provider()
 _IntelliJCcDebugInfo = _create_module_provider()
+_IntelliJCompileCommandsInfo = _create_module_provider()
 _IntellijForeignCcInfo = _create_module_provider()
 _IntelliJCcToolchainInfo = _create_module_provider()
 _IntelliJJavaInfo = _create_module_provider()
@@ -64,6 +65,7 @@ _ORDERED = [
     _IntelliJCcToolchainInfo,
     _IntelliJCcInfo,
     _IntelliJCcDebugInfo,
+    _IntelliJCompileCommandsInfo,
     _IntellijForeignCcInfo,
     _IntelliJJavaToolchainInfo,
     _IntelliJJavaInfo,
@@ -94,6 +96,7 @@ intellij_provider = struct(
     ExtraRulesInfo = _IntelliJExtraRulesInfo,
     CcInfo = _IntelliJCcInfo,
     CcDebugInfo = _IntelliJCcDebugInfo,
+    CompileCommandsInfo = _IntelliJCompileCommandsInfo,
     ForeignCcInfo = _IntellijForeignCcInfo,
     CcToolchainInfo = _IntelliJCcToolchainInfo,
     JavaInfo = _IntelliJJavaInfo,
