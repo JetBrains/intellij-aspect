@@ -19,8 +19,8 @@ def clangd_fixture(name, **kwargs):
 
     Builds the targets of the project, typically compile_commands rules, with the BCR deployment
     and stores all compile_commands.json files. Afterwards, opens all C and C++ files of the
-    project with clangd, with the workspace mapped to the bin directory, and stores the command
-    and the diagnostics clangd reports for every file. Access the result with the ClangdFixture
+    project with clangd, with the workspace mapped to the bin directory, and stores the
+    diagnostics clangd publishes for every file. Access the result with the ClangdFixture
     JUnit rule.
 
     clangd is only available on macOS and Linux (x86_64), on other hosts no file is opened.

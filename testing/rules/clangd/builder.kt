@@ -39,7 +39,7 @@ private fun findClangd(): Path? {
 
 /**
  * Builds the targets of the project with the BCR deployment of the aspect, captures all compile_commands.json files
- * and opens all C and C++ files of the project with clangd.
+ * and opens all C and C++ files of the project with clangd to collect their diagnostics.
  */
 fun main(args: Array<String>) {
   val clangd = findClangd()

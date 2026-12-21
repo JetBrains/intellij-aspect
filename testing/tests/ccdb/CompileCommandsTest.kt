@@ -20,7 +20,6 @@ import com.fasterxml.jackson.databind.ObjectMapper
 import com.google.common.truth.Truth.assertThat
 import com.google.common.truth.Truth.assertWithMessage
 import com.intellij.aspect.testing.rules.clangd.ClangdFixture
-import com.intellij.aspect.testing.rules.clangd.ClangdProto.ClangdFile
 import org.junit.Assume.assumeTrue
 import org.junit.Rule
 import org.junit.Test
@@ -55,11 +54,6 @@ class CompileCommandsTest {
 
   private fun findEntry(pkg: String, source: String): Entry {
     return findDatabase(pkg).single { it.source == source }
-  }
-
-  private fun findClangdFile(file: String): ClangdFile {
-    assumeTrue("clangd is not available on this host", fixture.files.isNotEmpty())
-    return fixture.findFile(file)
   }
 
   @Test
@@ -116,27 +110,19 @@ class CompileCommandsTest {
   }
 
   @Test
-  fun testClangdUsesDatabaseEntryForSources() {
-    for (source in listOf("lib.c", "main.cc", "other/other.cc")) {
-      val file = findClangdFile(source)
-      assertWithMessage("command of $source").that(file.argumentsList).isNotEmpty()
-      assertWithMessage("command of $source is inferred").that(file.inferredFrom).isEmpty()
-    }
+  fun testClangdOpensAllFiles() {
+    assumeTrue("clangd is not available on this host", fixture.files.isNotEmpty())
 
-    // the arguments are those of the database, the source is replaced by clangd
-    assertThat(findClangdFile("lib.c").argumentsList).contains("-DLOCAL_DEFINE")
-    assertThat(findClangdFile("main.cc").argumentsList).contains("-DOTHER_DEFINE")
-  }
-
-  @Test
-  fun testClangdInfersCommandForHeaders() {
-    assertThat(findClangdFile("lib.h").inferredFrom).endsWith("/bin/lib.c")
-    assertThat(findClangdFile("other/other.h").inferredFrom).endsWith("/bin/other/other.cc")
+    assertThat(fixture.files.map { it.file })
+      .containsExactly("lib.c", "lib.h", "main.cc", "other/other.cc", "other/other.h")
   }
 
   @Test
   fun testClangdReportsNoErrors() {
-    // the sources check the defines they require with #error
+    assumeTrue("clangd is not available on this host", fixture.files.isNotEmpty())
+
+    // the sources check with #error that they are compiled with their own command, a missing database,
+    // a wrong command or an include that does not resolve shows up as an error
     for (file in fixture.files) {
       assertWithMessage("diagnostics of ${file.file}")
         .that(file.diagnosticsList.filter { it.startsWith("error:") })

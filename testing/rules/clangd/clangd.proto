@@ -23,13 +23,8 @@ option java_package = "com.intellij.aspect.testing.rules.clangd";
 message ClangdFile {
   // path of the file relative to the project
   string file = 1;
-  // file of the database entry the command was inferred from, empty if the database has an entry for the file
-  string inferred_from = 2;
-  // the command clangd uses for the file
-  string directory = 3;
-  repeated string arguments = 4;
-  // diagnostics reported for the file, formatted as `<severity>: <message>`
-  repeated string diagnostics = 5;
+  // diagnostics published for the file, formatted as `<severity>: <message>`
+  repeated string diagnostics = 2;
 }
 
 message ClangdTestFixture {
@@ -38,6 +33,6 @@ message ClangdTestFixture {
   // contents of all compile_commands.json files built, keyed by their path relative to the output base
   map<string, bytes> databases = 2;
 
-  // what clangd reports for all C and C++ files of the project, empty if clangd is not available on the host
+  // diagnostics clangd publishes for all C and C++ files of the project, empty if clangd is not available on the host
   repeated ClangdFile files = 3;
 }

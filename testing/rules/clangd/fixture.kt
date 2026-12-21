@@ -63,17 +63,9 @@ class ClangdFixture : ExternalResource() {
     return databases.values.first().toStringUtf8()
   }
 
-  /** Returns what clangd reported for all C and C++ files of the project, empty if clangd is not available. */
+  /** Returns the diagnostics clangd published for all C and C++ files of the project, empty if clangd is not available. */
   val files: List<ClangdFile>
     get() = output.filesList
-
-  /** Returns what clangd reported for [file], relative to the project. */
-  fun findFile(file: String): ClangdFile {
-    val result = output.filesList.filter { it.file == file }
-    assertWithMessage("file not opened with clangd: $file").that(result).hasSize(1)
-
-    return result.first()
-  }
 
   private fun configString(): String {
     val modules = output.config.modulesList.joinToString(", ") { "${it.name}:${it.version}" }

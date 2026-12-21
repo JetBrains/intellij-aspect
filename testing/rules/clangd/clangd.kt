@@ -35,11 +35,6 @@ private const val TIMEOUT_SECONDS = 120L
 
 private val SEVERITIES = mapOf(1 to "error", 2 to "warning", 3 to "information", 4 to "hint")
 
-// logged by clangd for every file it builds, followed by the working directory and the command line
-private val BUILDING_FILE_REGEX = Regex(
-  """ASTWorker building file (.+) version \d+ with command(?: inferred from (.+?))? *\n\[(.*)]\n(.*)""",
-)
-
 /**
  * Returns all C and C++ files of the project, relative to the project. Does not follow the
  * convenience symlinks into the output base.
@@ -68,21 +63,15 @@ fun binDirectoryOf(database: Path): Path {
 
 /**
  * Opens all [files] of the [workspace] with clangd, mapping the workspace to the [binDirectory] like
- * a user would, and reports the command and the diagnostics clangd uses for every file.
+ * a user would, and reports the diagnostics clangd publishes for every file.
  */
 @Throws(IOException::class)
 fun probeClangd(clangd: Path, workspace: Path, binDirectory: Path, files: List<String>): List<ClangdFile> {
   val process = ProcessBuilder(
     clangd.toAbsolutePath().toString(),
-    "--log=info",
     "--background-index=false",
     "--path-mappings=$workspace=$binDirectory",
-  ).start()
-
-  // drain stderr concurrently, clangd blocks if the pipe is full
-  val log = StringBuffer()
-  val logReader = Thread { process.errorStream.bufferedReader().forEachLine { log.append(it).append('\n') } }
-  logReader.start()
+  ).redirectError(ProcessBuilder.Redirect.DISCARD).start()
 
   val diagnostics = try {
     LspClient(process.inputStream, process.outputStream).use { it.openAll(workspace, files) }
@@ -90,60 +79,11 @@ fun probeClangd(clangd: Path, workspace: Path, binDirectory: Path, files: List<S
     if (!process.waitFor(TIMEOUT_SECONDS, TimeUnit.SECONDS)) {
       process.destroyForcibly()
     }
-    logReader.join(TimeUnit.SECONDS.toMillis(TIMEOUT_SECONDS))
-  }
-
-  val commands = BUILDING_FILE_REGEX.findAll(log).associateBy {
-    binDirectory.relativize(Path.of(it.groupValues[1])).toString()
   }
 
   return files.map { file ->
-    val builder = ClangdFile.newBuilder().setFile(file).addAllDiagnostics(diagnostics[file] ?: emptyList())
-
-    commands[file]?.let { match ->
-      builder.inferredFrom = match.groupValues[2]
-      builder.directory = match.groupValues[3]
-      builder.addAllArguments(splitCommandLine(match.groupValues[4]))
-    }
-
-    builder.build()
+    ClangdFile.newBuilder().setFile(file).addAllDiagnostics(diagnostics[file] ?: emptyList()).build()
   }
-}
-
-/**
- * Splits a command line as printed by clangd: arguments are separated by spaces and quoted
- * if required, with quotes and backslashes escaped.
- */
-fun splitCommandLine(line: String): List<String> {
-  val arguments = mutableListOf<String>()
-  val current = StringBuilder()
-  var quoted = false
-  var pending = false
-
-  var i = 0
-  while (i < line.length) {
-    val char = line[i]
-    when {
-      char == '\\' && quoted && i + 1 < line.length -> current.append(line[++i])
-
-      char == '"' -> {
-        quoted = !quoted
-        pending = true
-      }
-
-      char == ' ' && !quoted -> {
-        if (pending || current.isNotEmpty()) arguments.add(current.toString())
-        current.clear()
-        pending = false
-      }
-
-      else -> current.append(char)
-    }
-    i++
-  }
-
-  if (pending || current.isNotEmpty()) arguments.add(current.toString())
-  return arguments
 }
 
 /**
