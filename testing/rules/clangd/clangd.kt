@@ -35,10 +35,6 @@ private const val TIMEOUT_SECONDS = 120L
 
 private val SEVERITIES = mapOf(1 to "error", 2 to "warning", 3 to "information", 4 to "hint")
 
-/**
- * Returns all C and C++ files of the project, relative to the project. Does not follow the
- * convenience symlinks into the output base.
- */
 @Throws(IOException::class)
 fun findSourceFiles(project: Path): List<String> {
   return Files.walk(project).use { stream ->

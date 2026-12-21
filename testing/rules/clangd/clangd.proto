@@ -19,7 +19,6 @@ import "testing/rules/fixture/fixture.proto";
 option java_outer_classname = "ClangdProto";
 option java_package = "com.intellij.aspect.testing.rules.clangd";
 
-// What clangd reports for a file of the project, opened with the workspace mapped to the bin directory.
 message ClangdFile {
   // path of the file relative to the project
   string file = 1;
@@ -33,6 +32,6 @@ message ClangdTestFixture {
   // contents of all compile_commands.json files built, keyed by their path relative to the output base
   map<string, bytes> databases = 2;
 
-  // diagnostics clangd publishes for all C and C++ files of the project, empty if clangd is not available on the host
+  // diagnostics clangd publishes for all files of the project, empty if clangd is not available on the host
   repeated ClangdFile files = 3;
 }

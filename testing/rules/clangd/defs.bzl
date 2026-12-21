@@ -15,20 +15,8 @@
 load("//testing/rules:defs.bzl", "test_fixture")
 
 def clangd_fixture(name, **kwargs):
-    """Creates a test fixture with the compile_commands.json files of the project and what clangd reports for them.
+    """Creates a test fixture with the compile_commands.json files of the project and what clangd reports for them."""
 
-    Builds the targets of the project, typically compile_commands rules, with the BCR deployment
-    and stores all compile_commands.json files. Afterwards, opens all C and C++ files of the
-    project with clangd, with the workspace mapped to the bin directory, and stores the
-    diagnostics clangd publishes for every file. Access the result with the ClangdFixture
-    JUnit rule.
-
-    clangd is only available on macOS and Linux (x86_64), on other hosts no file is opened.
-
-    Args:
-        name: Name of the fixture target.
-        **kwargs: Arguments of test_fixture, except for the rule sets and deployment modes.
-    """
     test_fixture(
         name = name,
         rule_sets = ["cc"],
