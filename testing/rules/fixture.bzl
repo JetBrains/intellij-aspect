@@ -81,7 +81,7 @@ def _test_fixture_impl(ctx):
                 ctx.file.project,
                 ctx.file._aspect_bcr,
             ] + ctx.files._registry_files,
-            executable = ctx.executable._builder,
+            executable = ctx.executable.builder,
             arguments = [worker_options, "@" + flagfile.path],
             outputs = [output_proto, profile_file, exec_log_file],
             mnemonic = "FixtureBuilder",
@@ -148,7 +148,8 @@ test_fixture = rule(
             cfg = "exec",
             default = Label("@bazelisk//:executable"),
         ),
-        "_builder": attr.label(
+        "builder": attr.label(
+            doc = "worker building the fixture for one configuration, see //testing/rules/worker:worker.kt",
             cfg = "exec",
             executable = True,
             default = Label("//testing/rules/worker:builder_bin"),

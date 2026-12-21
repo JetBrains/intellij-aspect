@@ -1,0 +1,43 @@
+// Copyright 2026 JetBrains s.r.o.
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//    http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+
+syntax = "proto3";
+
+import "testing/rules/fixture/fixture.proto";
+
+option java_outer_classname = "ClangdProto";
+option java_package = "com.intellij.aspect.testing.rules.clangd";
+
+// What clangd reports for a file of the project, opened with the workspace mapped to the bin directory.
+message ClangdFile {
+  // path of the file relative to the project
+  string file = 1;
+  // file of the database entry the command was inferred from, empty if the database has an entry for the file
+  string inferred_from = 2;
+  // the command clangd uses for the file
+  string directory = 3;
+  repeated string arguments = 4;
+  // diagnostics reported for the file, formatted as `<severity>: <message>`
+  repeated string diagnostics = 5;
+}
+
+message ClangdTestFixture {
+  TestConfig config = 1;
+
+  // contents of all compile_commands.json files built, keyed by their path relative to the output base
+  map<string, bytes> databases = 2;
+
+  // what clangd reports for all C and C++ files of the project, empty if clangd is not available on the host
+  repeated ClangdFile files = 3;
+}

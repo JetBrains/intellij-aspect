@@ -14,6 +14,7 @@
 
 load("//private/repos:bazelisk.bzl", "bazelisk")
 load("//private/repos:bcr_archive.bzl", "bcr_archive")
+load("//private/repos:clangd.bzl", "clangd")
 load("//private/repos:environment.bzl", "environment")
 load("//private/repos:github_archive.bzl", "github_archive")
 
@@ -25,6 +26,14 @@ _bazelisk = tag_class(attrs = {
 _bcr = tag_class(attrs = {
     "commit": attr.string(mandatory = True),
     "sha256": attr.string(mandatory = True),
+})
+
+_clangd = tag_class(attrs = {
+    "version": attr.string(mandatory = True),
+    "sha256": attr.string_dict(
+        mandatory = True,
+        doc = "sha256 of the release for each platform, keyed by the platform name of the release (mac, linux)",
+    ),
 })
 
 _project = tag_class(attrs = {
@@ -47,6 +56,12 @@ def _collect_bcr_config(mctx):
             return struct(commit = tag.commit, sha256 = tag.sha256)
     return None
 
+def _collect_clangd_config(mctx):
+    for mod in mctx.modules:
+        for tag in mod.tags.clangd:
+            return struct(version = tag.version, sha256 = tag.sha256)
+    return None
+
 def _bazel_registry_impl(mctx):
     bazelisk_config = _collect_bazelisk_config(mctx)
     if not bazelisk_config:
@@ -66,6 +81,16 @@ def _bazel_registry_impl(mctx):
         name = "bcr_archive",
         commit = bcr_config.commit,
         sha256 = bcr_config.sha256,
+    )
+
+    clangd_config = _collect_clangd_config(mctx)
+    if not clangd_config:
+        fail("no clangd config provided")
+
+    clangd(
+        name = "clangd",
+        version = clangd_config.version,
+        sha256 = clangd_config.sha256,
     )
 
     environment(
@@ -91,6 +116,7 @@ bazel_registry = module_extension(
     tag_classes = {
         "bazelisk": _bazelisk,
         "bcr": _bcr,
+        "clangd": _clangd,
         "project": _project,
     },
 )

@@ -1,0 +1,29 @@
+load("@intellij_aspect//ccdb:defs.bzl", "compile_commands")
+load("@rules_cc//cc:cc_binary.bzl", "cc_binary")
+load("@rules_cc//cc:cc_library.bzl", "cc_library")
+
+# private by default, only reachable by rules in this package
+cc_library(
+    name = "lib",
+    srcs = ["lib.c"],
+    hdrs = ["lib.h"],
+    copts = ["-DLIB_COPT"],
+    local_defines = ["LOCAL_DEFINE"],
+)
+
+cc_binary(
+    name = "main",
+    srcs = ["main.cc"],
+    deps = [
+        ":lib",
+        "//other",
+    ],
+)
+
+compile_commands(
+    name = "compile_commands",
+    deps = [
+        ":lib",
+        ":main",
+    ],
+)

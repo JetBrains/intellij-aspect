@@ -439,8 +439,8 @@
     },
     "//private:extension.bzl%bazel_registry": {
       "general": {
-        "bzlTransitiveDigest": "2QGu2NncsL8WjOhFUuq2DycK0FwfH8DrgWDVbeKsdgM=",
-        "usagesDigest": "U1q3Prd2wcY2F+e8gLZdqGuF+NPgsKSKaZYgsW2wJUk=",
+        "bzlTransitiveDigest": "UKSd9MRlgJtZ5jJY1n7JEcaLyf+zh4F+3Dfb+uW+r68=",
+        "usagesDigest": "v6Vsmk17AEFdxeyv9lmYEOGaqFmUev8OUXDuypvqsSg=",
         "recordedInputs": [],
         "generatedRepoSpecs": {
           "bazelisk": {
@@ -455,6 +455,16 @@
             "attributes": {
               "commit": "06d550648d8309f5c699de393a9c41b30780e325",
               "sha256": "d0a537f67533cc058ccc115f04019d26b1eb8b040b0014bce00b7b96e53cb2c9"
+            }
+          },
+          "clangd": {
+            "repoRuleId": "@@//private/repos:clangd.bzl%clangd",
+            "attributes": {
+              "version": "23.1.0",
+              "sha256": {
+                "linux": "e53b1a96196095faedb7642cf64964f7fb9ad4a0c1f00dd2c172a3d9dcbafdfd",
+                "mac": "1082e6638223b785ca2daf0939f13afcd0bb95c84ee9a4bbaff4745365159253"
+              }
             }
           },
           "bazel_env": {
