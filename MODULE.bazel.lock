@@ -212,8 +212,8 @@
     "https://bcr.bazel.build/modules/protobuf/33.1/MODULE.bazel": "982c8a0cceab4d790076f72b7677faf836b0dfadc2b66a34aab7232116c4ae39",
     "https://bcr.bazel.build/modules/protobuf/33.4/MODULE.bazel": "114775b816b38b6d0ca620450d6b02550c60ceedfdc8d9a229833b34a223dc42",
     "https://bcr.bazel.build/modules/protobuf/35.0/MODULE.bazel": "ee97170c013d94c366bbb5fe8a97b0650477cbc00e5e0f6a2c297484bc34d81b",
-    "https://bcr.bazel.build/modules/protobuf/37.0/MODULE.bazel": "0335e296a3375996a877e586a7b09094a236ea1037652b7035bf8dec1002f7d2",
-    "https://bcr.bazel.build/modules/protobuf/37.0/source.json": "611058cb6dbb30142762474401246974bd0360bee760eebb36b394ab46f84c44",
+    "https://bcr.bazel.build/modules/protobuf/37.1/MODULE.bazel": "22e56675dd4119afcb524eeefc7a21f8f5b42794bf4578ae6fa4c28643659740",
+    "https://bcr.bazel.build/modules/protobuf/37.1/source.json": "2aca7790dabc6c8a8337362c4eb40357ca3de62baf6a97abb277a6903c146dae",
     "https://bcr.bazel.build/modules/pybind11_bazel/2.11.1.bzl.1/MODULE.bazel": "1ef2994c097ee88f8f7ae8fbf991aaefb0603b2540fe575eca14943bc9f220a6",
     "https://bcr.bazel.build/modules/pybind11_bazel/2.11.1/MODULE.bazel": "88af1c246226d87e65be78ed49ecd1e6f5e98648558c14ce99176da041dc378e",
     "https://bcr.bazel.build/modules/pybind11_bazel/2.12.0/MODULE.bazel": "e6f4c20442eaa7c90d7190d8dc539d0ab422f95c65a57cc59562170c58ae3d34",
@@ -625,7 +625,7 @@
     "@@protobuf+//python/dist:system_python.bzl%system_python_extension": {
       "general": {
         "bzlTransitiveDigest": "qh0n9IrXU/xS94wxKQrG1J63zrLkA1Wy2Y3BQxptPcI=",
-        "usagesDigest": "brVR2GrXlXarr2uu/mtBPH04WElEAo/Lum8YQYAmMJM=",
+        "usagesDigest": "EHHZ7jlJw1K+sRHSEn2HNWo7dd+jH5sd9gxgqcQUTUs=",
         "recordedInputs": [],
         "generatedRepoSpecs": {
           "system_python": {
